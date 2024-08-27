@@ -177,6 +177,7 @@ helloTaro();
 bindメソッドが主に使われるのは、コールバック関数として渡す関数のthisや引数を束縛したい場合です。   
 例えば、オブジェクトのメソッドをコールバック関数として渡した場合、関数として実行されてしまうため、thisの参照先がWindowオブジェクトとなってしまう。
 ```
+(例1)
 window.name = "花子";
 
 const taro = {
@@ -188,4 +189,85 @@ const taro = {
 
 setTimeout(taro.hello.bind(taro), 2000); // こんにちは、太郎と表示される
 setTimeout(taro.hello, 3000); // こんにちは、花子と表示される。
+```
+
+```
+(例2)
+window.name = "花子";
+
+const taro = {
+    name: "太郎",
+    hello: function() {
+        console.log("こんにちは、" + this.name);
+    }
+};
+
+// 無名関数でtaro.hello();を囲む
+setTimeout(function() {
+    taro.hello();
+}, 2000);
+
+> こんにちは、太郎
+```
+
+### 8.3.3 callメソッド
+bindメソッドは、新しい関数を生成するだけで、その関数は実行されない。しかし、**callメソッド**では、thisや引数を束縛した、    
+新しい関数を生成し、その関数を即時に実行する。
+
+```
+[構文] callの記法
+fn.call(obj[,param1, param2,....]);
+
+fn: this、または引数を束縛したい関数かメソッドを指定する。
+obj: 関数fn内のthisの参照先にしたいオブジェクトを指定します。   
+param1,param2: callでは関数fnに渡す引数も指定できる。
+```
+callメソッドは、bindメソッドと同じ形式で引数を渡す。唯一、bindメソッドと異なるのは、**callメソッドを呼び出した時点で、thisや引数が束縛された関数が実行される点です。**
+
+
+```
+const taro = { name: "太郎" };
+
+function hello(greeting) {
+    console.log(`${greeting}、${this.name}`);
+}
+
+hello.call(taro, "こんにちは");
+
+> こんにちは、太郎
+```
+
+```
+window.name = "花子";
+
+const hello = () => {
+    console.log("こんにちは、" + this.name);
+}
+
+hello.call({name: "太郎"}); // アロー関数ではthisを束縛できない。
+
+> こんにちは、花子
+```
+
+### 8.3.4 applyメソッド
+**applyメソッド**は、callメソッドと同じく、thisや引数を束縛して新しい関数を作成し、   
+その関数を即時に実行する。callメソッドと異なるのは、**applyメソッドでは、引数の束縛に配列を使うという点です。**
+
+```
+[構文] applyの記法
+fn.apply(obj, [, array]);
+fn: this、または引数を束縛したい関数かメソッドを指定する
+obj: 関数fn内のthisの参照先にしたいオブジェクトを指定する
+array: applyメソッドの第二引数には配列を指定する。配列に格納された要素が関数fnの引数として、それぞれ渡される。
+```
+
+```
+const taro = { name: "太郎" };
+
+function hello(greeting, name) {
+    console.log(`${greeting}、${name}`);
+}
+
+hello.apply(null, ["こんにちは、", "太郎"]);
+> こんにちは、太郎
 ```
