@@ -190,3 +190,81 @@ console.log(typeof taro.age);
 console.log(taro);
 > {firstname: "太郎", lastname: "独習", _age: 18}
 ```
+
+### 9.2.4 クラスの継承
+**クラスの継承**とは、既存のクラスを継承する(引き継ぐ)ことで、**既存のクラスの機能を利用して、少し機能の異なるクラスを新たに生成する記法**です。   
+これにより、既存のクラスのコードを再利用でき、冗長な記述を減らすことができる。   
+```
+class Parent {
+    constructor(value) {
+        this.parentProp = value;
+    }
+
+    parentMethod() {
+        console.log("親クラスのメソッド");
+    }
+}
+
+class Child extends Parent {
+    constructor(parentProp, childProp) {
+        super(parentProp);
+        this.childProp = childProp;
+    }
+
+    childMethod() {
+        console.log(`子から親にアクセス[${this.parentProp}]`);
+    }
+}
+
+const childObject = new Child("親", "子");
+console.log(childObject);
+> {parentProp: "親", childProp: "子"}
+
+childObject.parentMethod();
+> 親クラスのメソッド
+
+childObject.childMethod();
+> 子から親にアクセス[親]
+```
+1. extends でクラスの継承   
+2. superキーワードで親クラスのコンストラクタを実行
+
+### 9.2.5 生成元クラスの確認
+インスタンスの生成元クラスの確認するには、**instanceof**演算子を使う。   
+
+```
+[構文] instanceofの記法
+let result = インスタンス instanceof クラス名;
+```
+インスタンスの生成元クラス名がinstanceofの右オペランドのクラス名と一致する場合にはtrueが返り、一致しない場合にはfalseが返ります。   
+**このクラス名の比較対象には、継承元のクラスも含まれる**
+```
+class Parent { }
+class Child extends Parent { }
+
+const obj = new Child;
+console.log(obj instanceof Child);
+> true
+console.log(obj instanceof Parent);
+> true
+```
+
+### 9.2.6 hasOwnProperty メソッドとin演算子
+**hasOwnProperty**は**自身のオブジェクトにプロパティが存在するか**を確認するメソッドですが、同じような機能を持つ**in演算子**もある。
+
+```
+[構文] hasOwnPropertyの記法
+let 真偽値 = オブジェクト.hashOwnProperty("プロパティ名");
+```
+```
+[構文] in 演算子の記法
+let 真偽値 = "プロパティ名" in オブジェクト;
+```
+
+**◇hasOwnPropertyがtrueを返す条件**   
+hasOwnPropertyの結果がtrueになるのは、プロパティ名が自身のオブジェクトのプロパティとして存在する場合です。    
+継承したクラスのプロパティも含まれる。ただし、メソッド名と一致してもtrueにはならないので注意。
+
+**◇in演算子がtrueを返す条件**   
+in演算子の結果がtrueになるのは、オブジェクトが保持するプロパティまたはメソッドと一致した場合です。    
+継承したクラスのプロパティやメソッドも含まれる。
