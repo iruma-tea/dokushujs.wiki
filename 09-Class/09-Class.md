@@ -336,3 +336,170 @@ counter.increment();
 
 > 1
 ```
+
+## 9.4 プロトタイプ
+JavaScriptは**プロトタイプベース言語**と呼ばれ、言語仕様の根底には関数と密接に関わる**プロトタイプ(prototype)**と呼ばれる仕組みがある。   
+**ES6から仕様追加されたクラスも、裏側で動いている仕組みはプロトタイプ**であるため、自分の思い通りにコードを動作させるには、   
+プロトタイプの仕組みを理解する必要がある。    
+
+### 9.4.1 コンストラクタ関数
+ES5のバージョンまでは、JavaScriptのオブジェクトは**コンストラクタ関数**とnew演算子を使って生成していました。   
+コンストラクタ関数とは、class内で使用するコンストラクタ(constructor)と同様の動きをする関数です。  
+次のように定義する。    
+
+```
+[構文] コンストラクタ関数の定義
+function FunctionName([引数1, 引数2,....]) {
+    this.プロパティ名 = 値;
+}
+```
+
+・ コンストラクタ関数の関数名(FunctionName)には、一般的な関数と区別するためパスカルケースを使う。   
+・ クラスのコンストラクタ内のthisと同様に、生成されるオブジェクトのインスタンスを参照する。また、インスタンス化を行うときも、   
+クラスと同様にnew演算子を使用する。
+
+### 9.4.2 プロトタイプとは?
+JavaScript言語の中心的な仕様の1つであるプロトタイプ(prototype)について、次の4つの特徴がある。   
+
+***特徴1 プロトタイプは関数オブジェクトに保持される特別なプロパティ***    
+関数もオブジェクトの一種なので、関数にもプロパティを保持できる。   
+**プロトタイプ(prototype)は、インスタンス化に関係する特別なプロパティとして関数オブジェクトに保持される。**
+```
+function Test() {}
+// 関数はオブジェクトの一種
+Test.prop = "値"; // Test関数はオブジェクトなので、プロパティに値を設定できる
+console.log(Test.prop);
+> 値
+
+// prototypeプロパティの存在確認
+console.log("prototype" in Test);
+> true // 関数を定義するとprototypeプロパティが自動的に設定される。
+
+// prototypeにはオブジェクトが格納されている
+console.log(typeof Test.prototype);
+> object
+
+```
+
+***特徴2 prototypeオブジェクトには関数(メソッド)を格納する***    
+prototypeオブジェクト(prototypeプロパティに設定されているオブジェクト)に登録された関数は、    
+インスタンスから実行可能なメソッドになる。
+```
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.hello = function() { // Personコンストラクタのprototypeオブジェクトのhelloプロパティに無名関数を登録
+    console.log(`こんにちは、${this.name}`);
+}
+
+const taro = new Person("独習太郎");
+taro.hello();
+> こんにちは、独習太郎
+
+const hanako = new Person("独習花子");
+hanako.hello();
+> こんにちは、独習花子
+```
+
+***特徴3 prototypeはインスタンス化の際に__proto__にコピーされる***   
+new演算子によって、コンストラクタからインスタンスを作成するとき、コンストラクタ関数のprototypeプロパティに    
+格納されているオブジェクトへの参照が、インスタンスの**__proto__**という特別なプロパティにコピーされる。    
+
+```
+function Test() { }
+Test.prototype.hello = function() { console.log("こんにちは") };
+const instance = new Test;
+
+console.log(instance.__proto__ === Test.prototype); // __proto__とprototypeは同じオブジェクト
+> true
+
+instance.__proto__.hello();
+> こんにちは
+```
+
+***特徴4 __proto__は省略することが可能***   
+__proto__は、記述を省略することができる。そのため、一般的にはインスタンスのメソッドを実行時には、__proto__は記述しません。    
+```
+function Test() { }
+Test.prototype.hello = function() { console.log("こんにちは") };
+const instance = new Test;
+
+console.log(instance.__proto__ === Test.prototype); // __proto__とprototypeは同じオブジェクト
+> true
+
+instance.hello();
+> こんにちは
+
+```   
+
+### 9.4.3 クラス記法とプロトタイプ
+クラス記法を使った場合でも、裏側で動作する仕組みはプロトタイプベース。    
+そのため、クラスで定義したメソッドの場合も同様に、__proto__を通じてメソッドが実行される。    
+
+```
+class Test {
+    hello() {
+        console.log("こんにちは");
+    }
+}
+
+const instance = new Test;
+
+Test.prototype.hello();
+> こんにちは
+
+instance.__proto__.hello();
+> こんにちは
+
+instance.hello();
+> こんにちは
+
+```
+prototypeと__proto__は、同じオブジェクトへの参照を保持しているため、prototypeのメソッドに対して行った変更は、   
+すべてのインスタンスに反映される。   
+
+```
+class Test {
+    hello() {
+        console.log("こんにちは");
+    }
+}
+
+const instance = new Test;
+
+Test.prototype.hello = function() {
+    console.log("Hello");
+}
+
+instance.hello();
+> Hello
+```
+
+### 9.4.4 プロトタイプチェーン
+プロトタイプが多階層になっているときの挙動を理解するポイントは、次の3つです。
+
+① ほぼすべてのオブジェクトは__proto__という特殊なプロパティを保持する。(ただし例外的に保持しない場合もある)    
+② オブジェクトのプロパティを参照するとき、オブジェクト内にプロパティが見つからなければ、暗黙的に__proto__オブジェクト内の   
+プロパティやメソッドを探しに行く。(そのため、__proto__を省略して__proto__のプロパティやメソッドにアクセスできる)    
+③ __proto__に一致するプロパティが見つからなかった場合は、さらに__proto__に一致するプロパティを探し行くことになる。   
+そのため、次のコードのように__proto__が複数階層に連なっている状態の場合でも、obj.hello()と記述してメソッドを実行すれば、    
+obj.__proto__.__proto__.hello()が実行されることになる。
+
+```
+const obj = {
+    __proto__: {
+        __proto__: {
+            hello() {
+                console.log("こんにちは");
+            }
+        },
+    },
+};
+
+obj.hello();
+
+> こんにちは
+```
+JavaScriptエンジンはメソッドが見つかるまで、__proto__をどんどんさかのぼっていき、最初に見つかったメソッドを実行する。   
+このように__proto__が連なっている状態を**プロトタイプチェーン**と呼ぶ
