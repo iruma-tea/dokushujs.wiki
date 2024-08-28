@@ -503,3 +503,46 @@ obj.hello();
 ```
 JavaScriptエンジンはメソッドが見つかるまで、__proto__をどんどんさかのぼっていき、最初に見つかったメソッドを実行する。   
 このように__proto__が連なっている状態を**プロトタイプチェーン**と呼ぶ
+なお、上記、オブジェクトに対して直接__proto__に設定しているが、この方法は推奨されていない。プロトタイプチェーンを作成するには、    
+クラスの継承を行うか、もしくはObject.createメソッドなどを使って、__proto__を含むオブジェクトを作成する。    
+
+```
+[構文] Object.createの使用方法
+const resObj = Object.create(protoObj)
+
+resObj: Object.createの引数に指定したオブジェクト(protoObj)への参照を__proto__に格納した空のオブジェクトが作成される。
+仮にprotoObjが{hello: function() {}}のようなオブジェクトの場合、Object.create(protoObj)を実行すると、resObjは次のようなオブジェクトを生成する
+{
+    __proto__: {hello: function() {}}
+}
+
+protoObj:__proto__の参照先として設定したいオブジェクトを渡す。
+```
+
+```
+(使用例)
+const fruit1 = {
+    apple: function() {
+        console.log("リンゴ");
+    },
+};
+
+const fruit2 = Object.create(fruit1);
+fruit2.banana = function() {
+    console.log("バナナ");
+};
+
+const fruit3 = Object.create(fruit2);
+fruit3.melon = function() {
+    console.log("メロン");
+};
+
+fruit3.apple();
+> リンゴ
+fruit3.banana();
+> バナナ
+fruit3.melon();
+> メロン
+```
+
+### 9.4.5 プロトタイプの継承
