@@ -546,3 +546,39 @@ fruit3.melon();
 ```
 
 ### 9.4.5 プロトタイプの継承
+他のオブジェクトを__proto__に設定することで、__proto__を通して他のオブジェクトの機能を利用できるオブジェクトを作成しました。   
+このように、他のオブジェクトの機能を引き継ぐことを**継承**と呼び、他のコンストラクタのprototypeを継承することを**プロトタイプ継承**と呼ぶ。   
+
+```
+// 親のコンストラクタを宣言
+function Parent() { }
+
+// 子のコンストラクタを宣言
+function Child() { }
+
+// 親のプロトタイプにメソッドを追加
+Parent.prototype.parentMethod = function() {
+    console.log("親のメソッド");
+};
+
+// 親のプロトタイプを継承
+Child.prototype = Object.create(Parent.prototype);
+
+// 子のプロトタイプにメソッドを追加
+Child.prototype.childMethod = function() {
+    console.log("このメソッド");
+}
+
+// インスタンス化
+const childObj = new Child;
+childObj.parentMethod();
+> 親のメソッド
+childObj.childMethod();
+> 子のメソッド
+```
+
+### 9.4.6 hasOwnPropertyメソッドとin演算子の仕組み   
+***◆ hasOwnPropertyメソッド***   
+自身のオブジェクトのプロパティとして存在するかどうかを確認します。
+***◆ in演算子 ***    
+プロトタイプチェーンまで含めてプロパティが存在するかを確認します。
