@@ -145,3 +145,126 @@ let RegExp オブジェクト = new RegExp(/正規表現/[,"フラグ"]);
 Storageオブジェクトを通してデータをブラウザに保存すると、ブラウザの画面を再度開いた時にデータを復元できる。   
 
 ### 10.4.1 Storageコンストラクタのインスタンス   
+Web Storage APIは、**localStorageオブジェクト(ローカルストレージ)または、sessionStorageオブジェクト(セッションストレージ)**から使うことができる。   
+これらのオブジェクトは、JavaScriptエンジンによって自動的に作成されたStorageコンストラクタのインスタンスです。   
+そのため、JavaScriptのコードを実行する前に、localStorage、sessionStorageは利用可能な状態になっている。    
+
+### 10.4.2 Storageオブジェクトのメソッドとプロパティ
+
+|プロパティ|説明|
+|:---|:---|
+|length|ストレージに保存されている、キーと値のペアの長さ(個数)を取得する|
+
+### 10.4.3 ブラウザで値を確認
+**ローカルストレージ(localStorage)** に保存されたキーと値のペアをブラウザの開発ツールより確認することができる。
+
+```
+localStorage.setItem("lemon", "レモン");
+```
+この値を確認するには、開発者ツールの「Applicaiton」タブを開き、左側メニューから「Local Storage」→「http://127.0.0.1:5500」を選択する。    
+ローカルストレージは、接続先のサーバーの**オリジン**単位で値が保持されている。    
+そのため、**異なるオリジンのデータの取得・変更できない。** 一方で、**同じオリジン内のデータであれば、ブラウザのタブやウィンドウをまたいで、データの取得・変更が可能です。**
+
+### 10.4.4 ロカールストレージとセッションストレージ
+ブラウザの保存領域には、ローカルストレージ以外にも、**セッション**ごとのデータを保存する **セッションストレージ(sessionStorage)** がある。   
+
+セッションストレージは、sessionStorageオブジェクトを通して、取得・変更する。メソッドの使い方はlocalStorageと同じであるが、   
+**セッションストレージの場合は、セッションが維持されている間に限り値が保持される** という違いがある。   
+つまり、**ブラウザのタブやウィンドウを閉じた時点で、保存した値は自動的に消滅する。**    
+また、新しく開いたタブやウィンドウはことなるセッションとみなされる。
+
+## 10.5 JSONオブジェクト
+**JSON** (JavaScript Object Notation)は、**JavaScriptのオブジェクト構造を文字列で表す時に使う表記法である。**   
+
+### 10.5.1 JSONの表記方法
+
+```
+[
+    {
+        "name": "独習 太郎",
+        "age": 18,
+        "family": {
+            "father": "独習 父",
+            "mother": "独習 母"
+        }
+    },
+    {
+        "name": "独習 花子",
+        "age": 15
+    }
+]
+```
+***◇JSONとオブジェクトの主な記述方法の違い***
+1. キーはダブルクォート(")で囲む必要がある。
+2. シングルクォート(')は使えない。
+3. オブジェクト、配列の最後の要素の後ろにカンマ(,)を入れてはいけない。
+
+### 10.5.2 JSON文字列の生成
+オブジェクトからJSON文字列を作成するには、**JSON.stringify** を使う。
+
+```
+[構文]JSON.stringifyの使用方法
+let JSON文字列 = JSON.stringify(taget[,replacer,space]);
+
+target: JSON形式に変換する対象のデータを設定する。一般的にはオブジェクトまたは配列。オブジェクトと
+配列がネストしていても問題なし。
+replacer: 文字列または、数値の配列か関数を設定する
+space: 可読性を上げるためのインデントを文字列または数値で設定する
+ 〇 文字列の場合： インデントに使用する文字を指定
+ 〇 数値の場合： スペースの挿入数(上限 10)
+
+戻り値： JSONの文字列(JSON形式の文字列)が返る。
+```
+```
+(JSON.stringifyの使用例)
+const target = { a: 0, b: 1, c: { d: 2, e: 0, f: "hello" }};
+
+console.log(JSON.stringify(target));
+> {"a": 0, "b": 1, "c": { "d": 2, "e": 0, "f": "hello" }}
+
+console.log(JSON.stringify(target, ["a", "b"]));
+> {"a": 0, "b": 1}
+
+console.log(JSON.stringify(target, ["e", "f"]));
+> { }
+
+function replacer(prop, value) {
+    if (typeof value === "number" && value < 1) {
+        return;
+    }
+    return value;
+}
+
+console.log(JSON.stringify(target, replacer));
+> {"b": 1, "c": {"d": 2, "f": "hello"}}
+
+console.log(JSON.stringify(target, null, "\t"));
+> {
+>    "a": 0,
+>    "b": 1,
+>    "c": {
+>        "d": 2,
+>        "e": 0,
+>        "f": "hello"
+>    }
+>}
+```
+
+### 10.5.3 JSON文字列からオブジェクトの生成
+**JSON.parse** に文字列を渡すと、JavaScriptのデータに変換される。   
+
+```
+[構文] JSON.parseの使用方法
+JSON.parse(jsonStr);
+
+jsonStr: JSON文字列を設定します。
+戻り値： jsonStrに対応するオブジェクトや配列、文字列、数値、真偽値、nullなどが返ります。
+```
+```
+JSON文字列からJavaScriptオブジェクトに変換
+
+const json = '{"b": 1, "c": {"d": 2, "f": "hello"}}';
+const obj = JSON.parse(json);
+console.log(obj.b);
+> 1
+```
