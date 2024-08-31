@@ -268,3 +268,32 @@ const obj = JSON.parse(json);
 console.log(obj.b);
 > 1
 ```
+```
+画面更新ごとに1ずつ加算する処理
+let data = localStorage.getItem('data');
+data = JSON.parse(data);
+
+if (data == null) {
+    data = {val: 0};
+}
+
+console.log(data.val);
+
+data.val++;
+
+const json = JSON.stringify(data);
+localStorage.setItem("data", json);
+```
+
+## 10.6 ラッパーオブジェクト
+**ラッパーオブジェクト**とは、プリミティブ値を包み込む(内包する)オブジェクトのことです。    
+そもそも文字列などの**プリミティブ値は、単なる値のため、オブジェクトのようにメソッドなどは保持していません。**　　　
+しかし、JavaScriptではプリミティブ値に続けてメソッドを記述できる。    
+
+|プリミティブ値|対応するラッパーオブジェクト|
+|:----|:----|
+|"文字列"|String|
+|12|Number|
+|12n|BigInt|
+|true/false|Boolean|
+|シンボル値|Symbol|
