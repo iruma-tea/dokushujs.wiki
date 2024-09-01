@@ -10,7 +10,7 @@ ES6からMap,Set,WeakMap,WeakSetが使えるようになった。
 ### 11.1.1 配列の初期化   
 配列は、リテラル表記または、Arrayを使って初期化できる。    
 
-*** ◆配列の初期化(リテラル表記) ***    
+***◆配列の初期化(リテラル表記)***    
 配列リテラル([])を記述することで、配列を初期化できる。    
 
 ```
@@ -28,7 +28,7 @@ console.log(fruits);
 
 ```
 
-*** ◆配列の初期化(new Array) ***
+***◆配列の初期化(new Array)***
 new Arrayを記述して配列を初期化する。
 
 ```
@@ -70,7 +70,7 @@ console.log(fruits);
 ### 11.1.3 配列のメソッド
 配列には、様々なメソッドが用意されている。メソッドを使うことで、宣言した後ででも、値の取得・変更・削除などを行うことができる。   
 
-*** ◆ 配列に要素を追加 ***
+***◆ 配列に要素を追加***
 push - 末尾に追加     
 **push**メソッドは、配列の末尾に要素を追加します。
 ```
@@ -97,7 +97,7 @@ console.log(fruits);
 > ["lemon", "banana", "orange", "grape"];
 ```
 
-*** ◆ 配列から要素を削除 ***   
+***◆ 配列から要素を削除***   
 配列から要素を削除するときに使うメソッドです。
 
 shift - 先頭を削除
@@ -153,7 +153,7 @@ const fruits = ["banana", "orange", "grape"];
 fruits.splice(1, 1, "apple", "lemon");
 ```
 
-*** ◆配列の結合・複製 ***
+***◆配列の結合・複製***    
 配列の結合や複製(コピー)を行う場合には、concatメソッドを使う。また、特定の要素を複製したい場合にはsliceメソッド使う。    
 
 concat - 配列の結合
@@ -189,4 +189,84 @@ slice - 特定の要素を抽出した新しい配列を作成
 **spliceと違い、元の配列に対しては影響を及ぼしません。**
 ```
 [構文]sliceの記法
+let 切り取られた配列 = 元の配列.slice([開始位置,終了位置]);
+const fruits = ["banana", "orange", "grape"];
+const newFruits = fruits.slice(1, 2);
+console.log(newFruits);
+> ["orange"]
+
+console.log(fruits);
+> ["banana", "orange", "grape"]
+
+const toEndFruits = frutis.slice(1);
+console.log(toEndFruits);
+> ["orange", "grape"]
+
+const allFruits = fruits.slice();
+console.log(allFruits);
+> ["banana", "orange", "grape"]
+
+```
+
+***◆ 配列内の要素の存在チェック***    
+indexOf - 最初に一致した添え字を返す。  
+**indexOf** メソッドは、配列内で最初に一致した要素の添え字を返す。    
+```
+[構文] indexOfの記法
+let 一致した添え字 = 配列.indexOf(存在確認したい値);
+
+const fruits = ["banana", "orange", "grape"];
+const found = fruits.indexOf("grape");
+console.log(found);
+> 2
+
+const notFound = fruits.indexOf("watermelon");
+console.log(notFound);
+> -1
+```
+
+includes - 値が存在するか確認    
+**includes** メソッドは、配列内の要素に値が存在するかを確認する。   
+```
+[構文] includesの記法
+let 真偽値 = 配列.includes(存在確認したい値);
+
+const fruits = ["banana", "orange", "grape"];
+const found = fruits.includes("grape");
+console.log(found);
+> true
+
+const notFound = fruits.includes("lemon");
+> false
+```
+
+***◆その他のメソッド***   
+join - 要素を結合した文字列を作成    
+**join** メソッドは、配列の要素を結合して文字列を作成する。   
+
+```
+[構文] joinの記法
+let 結合された文字列 = 配列.join([区切り文字]);
+
+区切り文字: 要素を結合する際の区切り文字を設定する。省略したときはカンマ(,)で結合される。
+
+(使用例)
+const arry = ["Hello", "World"];
+console.log(array.join(" "));
+> Hello World
+```
+
+fill - 要素を特定の値で埋める    
+**fill** メソッドは、配列の開始位置、終了位置で範囲指定した添え字の要素に対して、    
+特定の値を設定する。開始位置、終了位置を省略した場合、すべての要素を指定した値で上書きする。    
+
+```
+[構文] fillの記法
+配列.fill(各要素に設定したい値[,開始位置,終了位置]);
+
+(使用例)
+const arry = new Array(100);
+arry.fill(0);
+console.log(arry);
+> [0,0,0,0,...]
 ```
