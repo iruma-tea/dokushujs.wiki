@@ -270,3 +270,203 @@ arry.fill(0);
 console.log(arry);
 > [0,0,0,0,...]
 ```
+
+falt - 多次元配列の平坦化(次元を減らす)
+**flat** メソッドは、多次元配列を引数(平坦化レベル)で指定した次元分、配列の構造を平坦化する。    
+引数を指定しないと場合には、1次元分、平坦化する。多次元配列とは、配列構造が多階層で形成されている配列のことです。     
+配列の次元を調整するときに使う。    
+
+```
+[構文] flatの記法
+let 平坦化された配列 = 多次元配列.flat([平坦化レベル])
+
+(使用例)
+const arry3D = [
+    1, [2], 3,
+    [4, [5]]
+];
+
+const arry2D = arry3D.flat();
+console.log(array2D);
+> [1, 2, 3, 4, [5]]
+
+const arry1D = arry3D.flat(2);
+console.log(arry1D);
+> [1, 2, 3, 4, 5]
+```
+
+reverse - 要素の順番を逆に置換    
+**reverse** メソッドは、配列の要素の並びを逆にする    
+
+```
+[構文] reverseの記法
+配列.reverse();
+
+(使用例)
+const arry = [1,2,3,4,5]
+arry.reverse();
+console.log(arry);
+
+> [5, 4, 3, 2, 1]
+```
+
+### 11.1.4 コールバック関数を引数に取るメソッド
+配列が保持するメソッドには、コールバック関数を引数に取るものがある。    
+コールバック関数を引数に取るメソッドは、**配列の要素に対する繰り返し処理の記述の簡略化や処理の内容を明確する目的で使われる。**    
+
+***◆ forEach - 配列の各要素を使って繰り返し処理を行う***
+**forEach**メソッドを使うことで、配列の要素に対する繰り返し処理をコールバック関数を利用して記述できる。    
+```
+[構文] forEachの記法
+配列.forEach(function(value, index, arry) {
+    /* 配列の各要素を使った処理 */
+}[,_this]);
+
+value: 配列の値が1つずつ渡されてくる。
+index: 配列の添え字が1つずつ渡されてくる。
+arry: 配列自体が渡される。
+_this: コールバック関数内のthisの参照先を設定する。
+
+(使用例)
+const arry = [1, 2, 3, 4, 5];
+arry.forEach(function(value, index, arry) {
+    console.log(value, index, arry);
+});
+> 1 0 [1, 2, 3, 4, 5]
+> 2 1 [1, 2, 3, 4, 5]
+> 3 2 [1, 2, 3, 4, 5]
+> 4 3 [1, 2, 3, 4, 5]
+> 5 4 [1, 2, 3, 4, 5]
+
+(使用例 アロー関数)
+const arry = [1, 2, 3, 4, 5];
+arry.forEach((value, index, arry) => console.log(value, index, arry));
+> 1 0 [1, 2, 3, 4, 5]
+> 2 1 [1, 2, 3, 4, 5]
+> 3 2 [1, 2, 3, 4, 5]
+> 4 3 [1, 2, 3, 4, 5]
+> 5 4 [1, 2, 3, 4, 5]
+
+(使用例 名前付き関数)
+const arry = [1, 2, 3, 4, 5];
+function multiply5(value) {
+    console.log(value * 5);
+}
+arry.forEarch(multiply5);
+> 5
+> 10
+> 15
+> 20
+> 25
+```
+
+***◆ map - 新しい配列の作成***
+**map** メソッドは、コールバック関数の戻り値を要素に取る新しい配列を返す。
+```
+[構文] mapの記法
+let 新しい配列 = 配列.map((value, index, arry) => {
+    return 新しい配列に追加したい値;
+}, [,this]);
+
+```
+mapメソッドの使い方は、forEachメソッドと同じであるが、mapは**戻り値として新しい配列を返す**点がことなる。    
+```
+(使用例) 元の配列の数値に5を掛けた値を保持する配列を作成
+const arry = [1, 2, 3, 4, 5];
+function multiply5(value) {
+    return value * 5;
+}
+
+const newArry = arry.map(multiply5);
+// const newArry = arry.map(value => value * 5); と同じ意味
+console.log(newArry);
+> [5, 10, 15, 20, 25]
+```
+
+***◆ filter - 特定の値を除いた新しい配列の作成***
+**filter**メソッドは、コールバック関数の条件がtrueになったときの配列の要素のみを保持する新しい配列を作成する。    
+
+```
+[構文] filterの記法
+let 新しい配列 = 配列.filter((value, index, arry) => {
+    return 真偽値; // trueのとき、valueが新しい配列に追加される
+},[_this]);
+
+(使用例)
+const arry = [1, 2, 3, 4, 5];
+function gt3(value) {
+    return value > 3;
+}
+
+const newArry = arry.filter(gt3);
+console.log(newArry);
+
+> [4, 5]
+```
+
+***◆ every - すべての要素の値が条件に一致するか***
+**every**メソッドは、すべての要素がコールバック関数で実装された条件でtrueとなるかどうかをテストする。     
+すべての条件が一致した場合に結果がtrueとなり、それ以外はfalseになる。   
+```
+[構文]everyの記法
+let 結果 = 配列.every((value, index, arry) => {
+    return 真偽値;
+},[_this]);
+
+(使用例)
+const arry = [1, 2, 3, 4, 5];
+
+const result = arry.every(value => value > 0);
+console.log(result);
+> true
+
+const result2 = arry.every(value => value > 3);
+console.log(result2);
+> false
+```
+
+***◆ some - すくなくとも1つの値が条件に一致するか***
+**some**メソッドは、少なくとも1つの値がコールバック関数で実装された条件でtrueとなるかどうかをテストする。    
+1つも条件に一致しない場合には結果がfalseになり、それ以外はtrueになる。    
+
+```
+[構文] someの記法
+let 結果 = 配列.some((value, index, arry) => {
+    return 真偽値;
+}[,_this]);
+
+(使用例)
+const arry = [1, 2, 3, 4, 5];
+const result1 = arry.some(value => value > 4);
+console.log(result1);
+> true
+
+```
+
+***◆ find - 条件を満たした最初の要素の値を取得***
+**find**メソッドは、コールバック関数の条件を満たした最初の値を返す。      
+
+```
+[構文] findの記法
+let 条件を満たす最初の値 = 配列.find((value, index, arry) => {
+    return 真偽値;
+},[_this]);
+
+(使用例)
+const arry = [1, 2, 7, 8, 9];
+const result = arry.find(value => value > 2);
+console.log(result);
+> 7
+```
+
+***◆ sort - 配列の並び替え***
+**sort** メソッドは、要素の並べ替えることができる。    
+
+```JavaScript
+[構文] sortの記法
+・文字列として昇順で要素を並べ替え
+配列.sort();
+
+・比較関数を使って要素を並べ替え
+配列.sort(比較関数);
+```
