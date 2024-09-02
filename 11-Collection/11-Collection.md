@@ -13,14 +13,14 @@ ES6からMap,Set,WeakMap,WeakSetが使えるようになった。
 ***◆配列の初期化(リテラル表記)***    
 配列リテラル([])を記述することで、配列を初期化できる。    
 
-```
+```JavaScript
 [構文] リテラルを使った配列の初期化
 
 const 配列 = [値1, 値2, 値3, ....];
 ```
 (※) []は、配列のリテラルを定義するための記号です。省略可能を表す[]ではないので注意。
 
-```
+```JavaScript
 リテラルで配列を初期化する例
 
 const fruits = ["banana", "orange", "grape"];
@@ -31,7 +31,7 @@ console.log(fruits);
 ***◆配列の初期化(new Array)***
 new Arrayを記述して配列を初期化する。
 
-```
+```JavaScript
 [構文] Arrayを使用した配列の初期化
 ・引数が1つの場合：
 const 配列 = new Array(配列の長さ);
@@ -39,7 +39,7 @@ const 配列 = new Array(配列の長さ);
 ・引数が2つ以上の場合：
 const 配列 = new Array(値1, 値2,....);
 ```
-```
+```JavaScript
 new Arrayで配列を初期化する例
 
 const emptyArray = new Array(3);
@@ -52,7 +52,7 @@ console.log(filledArray);
 ### 11.1.2 配列の基本操作
 初期化した配列の操作方法について、生成した配列の特定の値を取得・変更したい場合は、添字を使う。   
 
-```
+```JavaScript
 配列の要素の取得・変更の例
 
 const fruits = ["banana", "orange", "grape"];
@@ -73,7 +73,7 @@ console.log(fruits);
 ***◆ 配列に要素を追加***
 push - 末尾に追加     
 **push**メソッドは、配列の末尾に要素を追加します。
-```
+```JavaScript
 [構文] pushの記法
 配列.push(追加したい要素1,[追加したい要素2,....])
 
@@ -85,7 +85,7 @@ consol.log(fruits);
 unshit - 先頭に追加   
 **unshit**メソッドは、配列の先頭に要素を追加する   
 
-```
+```JavaScript
 [構文] unshiftの記法
 配列.unshift(追加したい要素1,[追加したい要素2,....])
 
@@ -103,7 +103,7 @@ console.log(fruits);
 shift - 先頭を削除
 **shift**メソッドは、配列の先頭の要素を削除する
 
-```
+```JavaScript
 [構文] shiftの記法
 let 削除した要素 = 配列.shift();
 
@@ -119,7 +119,7 @@ console.log(returnVal);
 pop - 末尾を削除
 **pop**メソッドは、配列の末尾の要素を削除します。    
 
-```
+```JavaScript
 [構文]popの記法
 let 削除した要素 = 配列.pop();
 
@@ -135,7 +135,7 @@ console.log(returnVal);
 splice - 要素の切り取り
 **splice**メソッドは、開始位置から特定の長さ分の要素を切り取りする。
 
-```
+```JavaScript
 [構文] spliceの記法
 let 切り取られた配列 = 元の配列.splice(開始位置, 長さ[,要素追加1,要素追加2,....]);
 
@@ -159,7 +159,7 @@ fruits.splice(1, 1, "apple", "lemon");
 concat - 配列の結合
 以下のように、**concat**メソッドを使うと、別の配列を結合した新しい配列を作成する
 
-```
+```JavaScript
 [構文]concatの記法(配列の結合)
 let 結合された配列 = 配列1.concat(配列2);
 
@@ -173,7 +173,7 @@ console.log(frutis);
 > ["banana", "orange", "grape"]
 ```
 
-```
+```JavaScript
 [構文]concatの記法(配列の複製)
 let 配列を複製した配列 = 配列.concat();
 
@@ -187,7 +187,7 @@ consle.log(newFruits);
 slice - 特定の要素を抽出した新しい配列を作成
 **slice**メソッドは、開始位置から終了位置の直前の要素までを抽出した新しい配列を返す。    
 **spliceと違い、元の配列に対しては影響を及ぼしません。**
-```
+```JavaScript
 [構文]sliceの記法
 let 切り取られた配列 = 元の配列.slice([開始位置,終了位置]);
 const fruits = ["banana", "orange", "grape"];
@@ -211,7 +211,7 @@ console.log(allFruits);
 ***◆ 配列内の要素の存在チェック***    
 indexOf - 最初に一致した添え字を返す。  
 **indexOf** メソッドは、配列内で最初に一致した要素の添え字を返す。    
-```
+```JavaScript
 [構文] indexOfの記法
 let 一致した添え字 = 配列.indexOf(存在確認したい値);
 
@@ -227,7 +227,7 @@ console.log(notFound);
 
 includes - 値が存在するか確認    
 **includes** メソッドは、配列内の要素に値が存在するかを確認する。   
-```
+```JavaScript
 [構文] includesの記法
 let 真偽値 = 配列.includes(存在確認したい値);
 
@@ -244,7 +244,7 @@ const notFound = fruits.includes("lemon");
 join - 要素を結合した文字列を作成    
 **join** メソッドは、配列の要素を結合して文字列を作成する。   
 
-```
+```JavaScript
 [構文] joinの記法
 let 結合された文字列 = 配列.join([区切り文字]);
 
@@ -260,7 +260,7 @@ fill - 要素を特定の値で埋める
 **fill** メソッドは、配列の開始位置、終了位置で範囲指定した添え字の要素に対して、    
 特定の値を設定する。開始位置、終了位置を省略した場合、すべての要素を指定した値で上書きする。    
 
-```
+```JavaScript
 [構文] fillの記法
 配列.fill(各要素に設定したい値[,開始位置,終了位置]);
 
@@ -276,7 +276,7 @@ falt - 多次元配列の平坦化(次元を減らす)
 引数を指定しないと場合には、1次元分、平坦化する。多次元配列とは、配列構造が多階層で形成されている配列のことです。     
 配列の次元を調整するときに使う。    
 
-```
+```JavaScript
 [構文] flatの記法
 let 平坦化された配列 = 多次元配列.flat([平坦化レベル])
 
@@ -298,7 +298,7 @@ console.log(arry1D);
 reverse - 要素の順番を逆に置換    
 **reverse** メソッドは、配列の要素の並びを逆にする    
 
-```
+```JavaScript
 [構文] reverseの記法
 配列.reverse();
 
@@ -316,7 +316,7 @@ console.log(arry);
 
 ***◆ forEach - 配列の各要素を使って繰り返し処理を行う***
 **forEach**メソッドを使うことで、配列の要素に対する繰り返し処理をコールバック関数を利用して記述できる。    
-```
+```JavaScript
 [構文] forEachの記法
 配列.forEach(function(value, index, arry) {
     /* 配列の各要素を使った処理 */
@@ -362,7 +362,7 @@ arry.forEarch(multiply5);
 
 ***◆ map - 新しい配列の作成***
 **map** メソッドは、コールバック関数の戻り値を要素に取る新しい配列を返す。
-```
+```JavaScript
 [構文] mapの記法
 let 新しい配列 = 配列.map((value, index, arry) => {
     return 新しい配列に追加したい値;
@@ -370,7 +370,7 @@ let 新しい配列 = 配列.map((value, index, arry) => {
 
 ```
 mapメソッドの使い方は、forEachメソッドと同じであるが、mapは**戻り値として新しい配列を返す**点がことなる。    
-```
+```JavaScript
 (使用例) 元の配列の数値に5を掛けた値を保持する配列を作成
 const arry = [1, 2, 3, 4, 5];
 function multiply5(value) {
@@ -386,7 +386,7 @@ console.log(newArry);
 ***◆ filter - 特定の値を除いた新しい配列の作成***
 **filter**メソッドは、コールバック関数の条件がtrueになったときの配列の要素のみを保持する新しい配列を作成する。    
 
-```
+```JavaScript
 [構文] filterの記法
 let 新しい配列 = 配列.filter((value, index, arry) => {
     return 真偽値; // trueのとき、valueが新しい配列に追加される
@@ -407,7 +407,7 @@ console.log(newArry);
 ***◆ every - すべての要素の値が条件に一致するか***
 **every**メソッドは、すべての要素がコールバック関数で実装された条件でtrueとなるかどうかをテストする。     
 すべての条件が一致した場合に結果がtrueとなり、それ以外はfalseになる。   
-```
+```JavaScript
 [構文]everyの記法
 let 結果 = 配列.every((value, index, arry) => {
     return 真偽値;
@@ -429,7 +429,7 @@ console.log(result2);
 **some**メソッドは、少なくとも1つの値がコールバック関数で実装された条件でtrueとなるかどうかをテストする。    
 1つも条件に一致しない場合には結果がfalseになり、それ以外はtrueになる。    
 
-```
+```JavaScript
 [構文] someの記法
 let 結果 = 配列.some((value, index, arry) => {
     return 真偽値;
@@ -446,7 +446,7 @@ console.log(result1);
 ***◆ find - 条件を満たした最初の要素の値を取得***
 **find**メソッドは、コールバック関数の条件を満たした最初の値を返す。      
 
-```
+```JavaScript
 [構文] findの記法
 let 条件を満たす最初の値 = 配列.find((value, index, arry) => {
     return 真偽値;
