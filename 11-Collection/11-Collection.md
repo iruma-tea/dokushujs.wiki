@@ -469,4 +469,63 @@ console.log(result);
 
 ・比較関数を使って要素を並べ替え
 配列.sort(比較関数);
+
+(使用例-昇順にする場合)
+const strArry = ["b", "c", "a"];
+strArry.sort();
+console.log(strArry);
+> ["a", "b", "c"]
+
+(使用例-比較関数を使った並べ替え)
+function compare(val1, val2) {
+    if (val1 < val2) {
+        return -1; // 戻り値が0より小さい場合、val1をval2の前に配置
+    }
+    if (val1 > val2) {
+        return 1; // 戻り値が0より大きい場合、val2をval1の前に配置
+    }
+    return 0; // 戻り値が0の場合、val1, val2の順番をそのまま維持
+}
+
+const arry = [10, 2, 7, 3, 9];
+arry.sort(compare);
+console.log(arry);
+> [2, 3, 7, 9, 10]
 ```
+比較関数の戻り値と並び順
+|戻り値|並び順|
+|:---|:---|
+|負の時|val1 val2|
+|正の時|val2 val1|
+|0の時|並び順は変更なし|
+
+***◆ reduce - 配列から単一の出力値を生成***
+**reduce**メソッドは、配列のループして各要素の値から単一の出力値を生成します。    
+
+```JavaScript
+[構文] reduceの記法
+let result = 配列.reduce((totalValue, currentValue, index, arry) => {
+    return nextTotalValue;
+},[,initValue])
+
+totalValue: 前のループの戻り値(nextTotalValue)が渡される。初回ループのときにはinitValueの値(initValueが設定されていた場合)、または配列の
+1つめ目の要素が渡される。
+currentValue: 配列の要素が1つずつ渡されてくる。初回ループのときは配列の1つ目の要素の値(initValueが設定されていた場合)、または配列の2つ目の要素の値が渡される。
+index: 配列の添え字が1つずつ渡される。
+arry: 配列自体が渡される。
+nextTotalValue: 次のループのtotalValueに設定したい値を設定する。また、最後のループの戻り値がreduceメソッドの結果(result)となる。
+result: 最後のループの値となる。
+initValue: 設定された場合、1ループ目のtotalValueに渡される。
+
+
+(使用例)
+function reducer(totalValue, currentValue) {
+    return totalValue + currentValue;
+}
+
+const arry = [1, 2, 3, 4, 5];
+const result = arry.reduce(reducer);
+console.log(result);
+> 15;
+
+```      
