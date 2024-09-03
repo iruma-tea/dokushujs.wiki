@@ -651,3 +651,39 @@ function bunkatuObj({orange}) { // orangeのみ引数として抽出
 bunkatuObj(fruitsObj);
 > オレンジ
 ```
+
+## 11.2 Set
+ES6で追加された**Set**は、一意の値を格納するコレクション。**Set**には、重複した値を保持することができない。
+
+### 11.2.1 Setの初期化
+Setは次のように初期化できる。   
+
+```JavaScript
+[構文] Setの初期化
+・空のSetオブジェクトを作成する場合
+const Setオブジェクト = new Set();
+
+・反復可能オブジェクトからSetオブジェクトを作成する場合
+const Setオブジェクト = new Set(反復可能オブジェクト);
+
+(例) 配列からSetオブジェクトを作成
+const convertedSet = new Set([1, 2, 3]);
+console.log(convertedSet);
+> Set {1, 2, 3}
+```
+
+### 11.2.2 Setのメソッド
+Setには次のようなメソッドがある。    
+
+#### ◆ add - 値の追加
+**add** メソッドを使うと、Setオブジェクトに対して、値を追加することができる。    
+プリミティブ値、オブジェクトに関わらず、どのような値でも追加可能。
+
+```JavaScript
+const fruits = new Set();
+fruits.add("apple");
+fruits.add("orange");
+fruits.add("orange"); // 重複した値を追加
+console.log(fruits);
+> Set {"apple", "orange"}
+```
