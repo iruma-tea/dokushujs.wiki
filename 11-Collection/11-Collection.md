@@ -687,3 +687,96 @@ fruits.add("orange"); // 重複した値を追加
 console.log(fruits);
 > Set {"apple", "orange"}
 ```
+
+#### ◆ delete - コレクション内の値を削除
+**delete** メソッドを使用すると、Setオブジェクト内から値を削除できる    
+```JavaScript
+const fruits = new Set(["apple", "orange"]);
+fruits.delete("orange");
+console.log(fruits);
+> Set {"apple"}
+```
+
+#### ◆ clear - コレクション内の値をすべて削除
+**clear** メソッドは、Setオブジェクトが保持する値をすべて削除する。   
+
+```JavaScript
+const fruits = new Set(["apple", "orange"]);
+fruits.clear();
+console.log(fruits);
+> Set { }
+```
+
+#### ◆ has - コレクション内に値が存在するか確認
+**has** メソッドは、Setオブジェクト内に一致する値が存在するかを確認する。    
+```JavaScript
+const fruits = new Set(["apple", "orange"]);
+console.log(fruits.has("orange"));
+> true
+console.log(fruits.has("banana"));
+> false
+```
+
+### 11.2.3 コールバック関数を引数に取るメソッド
+コールバック関数を引数に取るSetのメソッドは、forEachです。    
+
+#### ◆ forEach - コレクションの要素をループ処理
+Setオブジェクトの**forEach** メソッドは、配列のforEachメソッドと同様にコールバック関数を使って、    
+ループ処理を行う。     
+
+```JavaScript
+[構文] forEachの記法
+Set オブジェクト.forEach(function(value, sameValue, set) {
+    /* Setの各要素を使った処理 */
+}, [_this])
+
+value: Setの値が1つずつ渡される。
+sameValue: valueと同じ値が渡される。
+set: Setオブジェクト自体が渡される。
+_this: コールバック関数内のthisの参照先を設定する。
+```
+Setの場合、コールバック関数の第一引数valueと第二引数sameValueは、それぞれ同じ値が渡される。
+```JavaScript
+const set = new Set(["値1", "値2"]);
+set.forEach((value, sameValue, set) => {
+    console.log(`value: [${value}],sameValue: [${sameValue}],set: `, set);
+});
+> value: [値1],sameValue: [値1],set:  Set(2) {'値1', '値2'}
+> value: [値2],sameValue: [値2],set:  Set(2) {'値1', '値2'}
+```
+
+### 11.2.4 Setのプロパティ
+
+#### ◆ size - コレクションの長さを取得
+配列の場合はlengthプロパティから配列の長さ(要素数)を取得しましたが、Setの場合は**size**プロパティに長さが格納されています。     
+
+```JavaScript
+const fruits = new Set(["apple", "orange"]);
+console.log(fruits.size);
+> 2
+```
+
+## 11.3 Map
+ES6で追加された**Map**は、キーと値を対で保持するコレクションです。   
+ES5までは、オブジェクト{}を使って、キーと値を対で管理していた。ES6以降ではMapを使うことで管理できる。    
+
+### 11.3.1 Mapの初期化
+Mapは次のように初期化できる。
+```JavaScript
+const emptyMap = new Map();
+console.log(emptyMap);
+> Map { }
+
+const convertedMap = new Map([
+    ["キー1", "値1"],
+    ["キー2", "値2"]
+]);
+console.log(convertedMap);
+> Map { "キー1": "値1", "キー2": "値2" }
+```
+
+### 11.3.2 Mapのメソッド
+Mapには次のようなメソッドがある。     
+
+#### ◆ set - 値の設定
+TBD (p612/996)
