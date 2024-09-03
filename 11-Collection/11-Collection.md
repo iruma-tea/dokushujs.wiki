@@ -779,4 +779,143 @@ console.log(convertedMap);
 Mapには次のようなメソッドがある。     
 
 #### ◆ set - 値の設定
-TBD (p612/996)
+**set**メソッドを使うと、Mapオブジェクトに対して値を追加できる。    
+**Mapオブジェクトのキーには、文字列以外にも数値、真偽値、オブジェクトなど、すべての型の値を使うことができる。**    
+
+```JavaScript
+const fruits = new Map();
+fruits.set(1, "apple");
+const emptyObj = { };
+fruits.set(emptyObj, "orange");
+fruits.set(true, "grap");
+console.log(fruits);
+> Map {1 => "apple", emptyObj => "orange", true => "grape"}
+```
+
+#### ◆ get - 値の取得
+**get** メソッドで値を取得する    
+```JavaScript
+const fruits = new Map();
+const emptyObj = { };
+fruits.set(emptyObj, "orange");
+console.log(fruits.get(emptyObj));
+> orange
+
+・異なるオブジェクトで値を取得した場合
+const fruits = new Map();
+const emptyObj = { };
+fruits.set(emptyObj, "orange");
+console.log(fruits.get({})); // emptyObjと構造が同じ別のオブジェクトで値を取得
+> undefined // 値は取得できない
+```
+
+#### ◆ delete - コレクション内の値を削除
+**delete** メソッドを使うと、Mapオブジェクト内から値を削除できる。    
+
+```JavaScript
+const fruits = new Map([
+    [1, "apple"],
+    [false, "orange"],
+]); 
+
+fruits.delete(false);
+console.log(fruits);
+> Map { 1 => "apple" }
+```
+
+#### ◆ clear - コレクション内の値をすべて削除
+**clear** メソッドは、Mapオブジェクト内に保存したキーと値のペアをすべて削除する     
+
+```JavaScript
+const fruits = new Map([
+    [1, "apple"],
+    [false, "orange"],
+]);
+
+fruits.clear();
+console.log(fruits);
+> Map { }
+```
+
+#### ◆ has - コレクション内に値が存在するか確認
+**has** メソッドは、Mapオブジェクト内にキーが存在するかを確認する    
+```JavaScript
+const fruits = new Map([
+    [1, "apple"],
+    [false, "orange"],
+]);
+
+console.log(fruits.has(false));
+> true
+console.log(fruits.has(2));
+> false
+```
+
+### 11.3.3 コールバック関数を引数に取るメソッド
+コールバック関数を引数に取るMapのメソッドもforEach。    
+
+#### ◆ forEach - Mapオブジェクトの要素をループ処理
+Mapの**forEach** メソッドは、配列のforEachと同様に、コールバック関数を使ってループ処理を行う。    
+
+```JavaScript
+Mapオブジェクト.forEach(function(value, key, map) {
+    /* Mapの各要素を使った処理 */
+}[,_this]);
+
+value: Mapの値が1つずつ渡される。
+key: Mapのキーが1つずつ渡される。
+map: Mapオブジェクト自体が渡される。
+_this: コールバック関数内のthisの参照先を設定する。
+
+(使用例)
+const map = new Map([
+    ["キー1", "値1"],
+    ["キー2", "値2"],
+]);
+
+map.forEach((value, key, map) => {
+    console.log(`value: [${value}], key: [${key}], map: `, map);
+});
+
+> value: [値1], key: [キー1], map:  Map(2) {'キー1' => '値1', 'キー2' => '値2'}
+> value: [値2], key: [キー2], map:  Map(2) {'キー1' => '値1', 'キー2' => '値2'}
+
+```
+
+### 11.3.4 Mapのプロパティ
+
+#### ◆ size - コレクションの長さを取得
+Mapオブジェクトでは、Setと同様、**size**プロパティにMapの長さの情報を保持している。     
+
+```JavaScript
+const fruits = new Map();
+fruits.set(1, "apple");
+const emptyObj = { };
+fruits.set(emptyObj, "orange");
+console.log(fruits.size);
+> 2
+```
+
+### 11.3.5 Mapからオブジェクトへの変換
+Mapからオブジェクト{ }に変換するには、次のように記述する。    
+
+```JavaScript
+[構文] Mapからオブジェクトへ変換
+const オブジェクト = Object.fromEntries(Mapオブジェクト);
+
+(使用例)
+const map = new Map([
+    ["キー1", "値1"],
+    ["キー2", "値2"],
+]);
+
+const obj = Object.fromEntries(map);
+console.log(obj["キー1"]);
+> 値1
+```
+
+#### ◆ Mapとオブジェクトの主な違い
+- Mapの場合、キーに文字列以外も使用可能
+- Mapの場合、for...of文を使った繰り返し処理を記述可能
+- Mapの場合、sizeを通して長さを取得可能
+- Mapの場合、メソッドを保持できない
