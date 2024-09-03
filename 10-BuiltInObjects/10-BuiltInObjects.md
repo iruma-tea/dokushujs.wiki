@@ -8,10 +8,10 @@ Windowオブジェクトは、開発者が書いたコード実行される前�
 使用可能な状態となっている。このwindowを通じてブラウザを操作する。
 
 ### 10.1.1 Windowオブジェクトのメソッド
-***setIntervalを使った処理***    
+#### setIntervalを使った処理
 setTimeoutは経過時間後に関数を実行するメソッド。setIntervalを使うと、指定した時間ごとに関数を実行できる。    
 繰り返しの実行処理を終了するには、clearIntervalを使用する。
-```
+```JavaScript
 let count = 0;
 const interValID = setInterval(() => {
     counter++;
@@ -26,9 +26,9 @@ const interValID = setInterval(() => {
 上記、コードは1秒毎に1インクリメントされた数値がコンソールに表示される。   
 また、数値が3に達したときにはclearIntervalが実行されるため、繰り返し処理が終了する。
 
-***◆confirmを使った処理***    
+#### ◆confirmを使った処理
 confirmを使用するとユーザーに確認を促すダイアログを表示することができる。
-```
+```JavaScript
 if(confirm("画面を閉じますか?")) {
     /* [OK]のとき */
     window.close(); // 表示中の画面を閉じる
@@ -67,7 +67,7 @@ Windowオブジェクトの代表的なプロパティの一覧です。
 ### 10.2.1 Dateオブジェクトの作成
 Dateオブジェクトは、主に次の４つの方法でインスタンス化する。
 
-```
+```JavaScript
 [構文]
 let 変数名 = new Date(); - ①
 let 変数名 = new Date(ミリ秒); - ②
@@ -77,7 +77,7 @@ let 変数名 = new Date(年, 月[,日,時,分,秒,ミリ秒]); - ④
 
 ① 現在時刻    
 引数を省略した場合には、現在の時刻を保持するDateオブジェクトが生成される。    
-```
+```JavaScript
 let now =  new Date();
 console.log(now);
 
@@ -85,7 +85,7 @@ console.log(now);
 ```
 
 ② 1970年1月1日深夜0時から経過した時刻ミリ秒で指定
-```
+```JavaScript
 let data = new Date(24*60*60*1e3); // 1日
 console.log(data);
 
@@ -93,7 +93,7 @@ console.log(data);
 ```
 
 ③ 日付フォーマット文字列の使用
-```
+```JavaScript
 [書式]ISO8601の日付フォーマット
 YYYY-MM-DDTHH:mm:ss.sssTZD
 YYYY: 年を4桁で表す。
@@ -108,7 +108,7 @@ TZD: タイムゾーンの設定を行う
 ```
 
 ④ 年月日などを引数に分けてインスタンス化
-```
+```JavaScript
 let data = new Date(2021, 0, 4, 2, 35, 0);
 console.log(date);
 
@@ -130,7 +130,7 @@ JavaScriptでは、RegExpオブジェクトを使うことで、正規表現を�
 ### 10.3.1 RegExpオブジェクトの作成
 RegExpオブジェクトは、次の2種類の方法でインスタンス化できる。    
 
-```
+```JavaScript
 [構文] RegExpオブジェクトのインスタンス化
 **正規表現リテラルを使う場合**
 let RegExpオブジェクト = /正規表現/[フラグ]
@@ -158,7 +158,7 @@ Web Storage APIは、**localStorageオブジェクト(ローカルストレー�
 ### 10.4.3 ブラウザで値を確認
 **ローカルストレージ(localStorage)** に保存されたキーと値のペアをブラウザの開発ツールより確認することができる。
 
-```
+```JavaScript
 localStorage.setItem("lemon", "レモン");
 ```
 この値を確認するには、開発者ツールの「Applicaiton」タブを開き、左側メニューから「Local Storage」→「http://127.0.0.1:5500」を選択する。    
@@ -178,7 +178,7 @@ localStorage.setItem("lemon", "レモン");
 
 ### 10.5.1 JSONの表記方法
 
-```
+```JavaScript
 [
     {
         "name": "独習 太郎",
@@ -194,7 +194,7 @@ localStorage.setItem("lemon", "レモン");
     }
 ]
 ```
-***◇JSONとオブジェクトの主な記述方法の違い***
+#### ◇JSONとオブジェクトの主な記述方法の違い
 1. キーはダブルクォート(")で囲む必要がある。
 2. シングルクォート(')は使えない。
 3. オブジェクト、配列の最後の要素の後ろにカンマ(,)を入れてはいけない。
@@ -202,7 +202,7 @@ localStorage.setItem("lemon", "レモン");
 ### 10.5.2 JSON文字列の生成
 オブジェクトからJSON文字列を作成するには、**JSON.stringify** を使う。
 
-```
+```JavaScript
 [構文]JSON.stringifyの使用方法
 let JSON文字列 = JSON.stringify(taget[,replacer,space]);
 
@@ -215,7 +215,7 @@ space: 可読性を上げるためのインデントを文字列または数値�
 
 戻り値： JSONの文字列(JSON形式の文字列)が返る。
 ```
-```
+```JavaScript
 (JSON.stringifyの使用例)
 const target = { a: 0, b: 1, c: { d: 2, e: 0, f: "hello" }};
 
@@ -253,14 +253,14 @@ console.log(JSON.stringify(target, null, "\t"));
 ### 10.5.3 JSON文字列からオブジェクトの生成
 **JSON.parse** に文字列を渡すと、JavaScriptのデータに変換される。   
 
-```
+```JavaScript
 [構文] JSON.parseの使用方法
 JSON.parse(jsonStr);
 
 jsonStr: JSON文字列を設定します。
 戻り値： jsonStrに対応するオブジェクトや配列、文字列、数値、真偽値、nullなどが返ります。
 ```
-```
+```JavaScript
 JSON文字列からJavaScriptオブジェクトに変換
 
 const json = '{"b": 1, "c": {"d": 2, "f": "hello"}}';
@@ -268,7 +268,7 @@ const obj = JSON.parse(json);
 console.log(obj.b);
 > 1
 ```
-```
+```JavaScript
 画面更新ごとに1ずつ加算する処理
 let data = localStorage.getItem('data');
 data = JSON.parse(data);
