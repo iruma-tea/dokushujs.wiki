@@ -630,4 +630,24 @@ console.log(a4);
 ```
 
 #### ◆ 関数の引数に対する分割代入
-TBD
+分割代入は、関数の引数を受け取るときにも使用可能。関数の引数に分割代入を使うと、渡されたオブジェクトや配列から
+特定の要素を抽出し、引数に渡すことができる。    
+
+```JavaScript
+const fruitsArry = ["banana", "orange", "grape"];
+const fruitsObj = {banana: "バナナ", orange: "オレンジ"};
+
+function bunkatuArry([,,fruit3]) { // 三つ目の要素のみ関数内で使用する
+    console.log(fruit3);
+}
+
+bunkatuArry(fruitsArry);
+> grape
+
+function bunkatuObj({orange}) { // orangeのみ引数として抽出
+    console.log(orange);
+}
+
+bunkatuObj(fruitsObj);
+> オレンジ
+```
