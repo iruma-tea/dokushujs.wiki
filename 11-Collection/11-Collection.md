@@ -919,3 +919,64 @@ console.log(obj["キー1"]);
 - Mapの場合、for...of文を使った繰り返し処理を記述可能
 - Mapの場合、sizeを通して長さを取得可能
 - Mapの場合、メソッドを保持できない
+
+## 11.4 WeakMap
+**WeakMap** は、**キーにオブジェクトのみ使用可能なコレクションです。**    
+
+### 11.4.1 WeakMapの初期化
+WeakMapは次のようにして初期化する    
+```JavaScript
+const wm = new WeakMap();
+```
+
+### 11.4.2 WeakMapのメソッド
+WeakMapには次のようなメソッドがある。    
+
+#### ◆ set - 値の設定
+**set** メソッドで、WeakMapオブジェクトに対してキーと値を登録する。   
+```JavaScript
+const wm = new WeakMap();
+let keyObj = { };
+wm.set(keyObj, "value");
+console.log(wm);
+> WeakMap {{…} => 'value'}
+wm.set(1, "value2"); // オブジェクト以外をキーにするとエラーが発生する。 
+> VM120:1 Uncaught TypeError: Invalid value used as weak map key
+>    at WeakMap.set (<anonymous>)
+>    at <anonymous>:1:4
+```
+
+#### ◆ get - 値を取得
+**get** メソッドは、特定のキーに対応する値を取得する     
+
+```JavaScript
+const wm = new WeakMap();
+let keyObj = {};
+wm.set(keyObj, "value");
+console.log(wm.get(keyObj));
+> value
+```
+
+#### ◆ delete - コレクション内の値を削除
+**delete** メソッドは、特定のキーの値を削除する    
+```JavaScript
+const wm = new WeakMap();
+let keyObj = { };
+wm.set(keyObj, "value");
+wm.delete(keyObj);
+console.log(wm);
+> WeakMap { }
+```
+
+#### ◆ has - コレクション内に値が存在するか確認
+**has** メソッドは、WeakMap内に一致するキーオブジェクトが存在すればtrueを返す。    
+```JavaScript
+const wm = new WeakMap();
+let keyObj = { };
+wm.set(keyObj, "value");
+console.log(wm.has(keyObj));
+> true
+console.log(wm.has({}));
+> false
+```
+WeakMapは**反復可能なオブジェクトではないため、for...of文などを使った反復処理はできない。**
