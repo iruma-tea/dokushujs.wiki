@@ -477,7 +477,7 @@ console.log([0, ...arry2, 70, ...arry1]);
 スプレッド演算子は、基本的に反復可能なオブジェクトで使います。    
 ES2018以降ではオブジェクトに対しても使えるようになっています。
 ```JavaScript
-スプレッド演算子を使ってオブジェクトを作成
+・スプレッド演算子を使ってオブジェクトを作成
 const obj1 = {prop1: 10, prop2: 20};
 const obj2 = {prop3: 30, prop4: 40};
 console.log({...obj1, ...obj2}); // オブジェクトのマージ
@@ -486,4 +486,16 @@ console.log({prop0: 0, ...obj2, prop5: 50});
 > {prop0: 0, prop3: 30, prop4: 40, prop5: 50}
 console.log({prop1: 0, ...obj1});
 > {prop1: 10, prop2: 20}
+
+・Symbol.iteratorの変更後にスプレッド演算子で配列を複製
+
+Array.prototype[Symbol.iterator] = function* () {
+    yield "Hello",
+    yield "World"
+}
+
+const arry = [1, 2, 3];
+const newArry = [...arry];
+console.log(newArry);
+> ["Hello", "World"]
 ```
