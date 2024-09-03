@@ -595,3 +595,39 @@ let [x4, ...rest] = arry;
 console.log(x4, rest);
 > 1 [2, 3]
 ```
+
+#### オブジェクトの分割代入
+**オブジェクトの分割代入ではプロパティ名と変数名を一致させる** 必要がある。   
+```JavaScript
+[構文] 分割代入の記法(オブジェクト)
+let {プロパティ名A, プロパティ名B = 初期値B} = オブジェクト;
+
+(例)
+let {banana, orange, apple} = { apple: "リンゴ", banana: "バナナ", orange: "オレンジ"};
+console.log(banana);
+> バナナ
+
+let {banana: b, apple: a} = {apple: "リンゴ", banana: "バナナ"};
+console.log(b, a);
+> バナナ リンゴ
+
+let {banana: b2="おいしいバナナ"} = {apple: "リンゴ"};
+console.log(b2);
+> おいしいバナナ
+
+let {banana: b3, ...fruits} = {apple: "リンゴ", banana: "バナナ", orange: "オレンジ"};
+console.log(fruits);
+> {apple: "リンゴ", orange: "オレンジ"}
+
+let { fruits: {apple: a3}} = { fruits: {apple: "リンゴ", banana: "バナナ"}};
+console.log(a3);
+> リンゴ
+
+let prop = "apple";
+let {[prop]: a4} = {apple: "リンゴ", banana: "バナナ", orange: "オレンジ"};
+console.log(a4);
+> リンゴ
+```
+
+#### 関数の引数に対する分割代入
+TBD
