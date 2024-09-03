@@ -402,12 +402,88 @@ function fn(...args) {
 
 fn(1, "こんにちは", false);
 > [1, "こんにちは", false]
+
+・残余引数で引数の合計値を算出する関数を作成
+function sum(...vals) {
+    let returnValue = 0;
+
+    for (const val of vals) {
+        returnValue += val;
+    }
+
+    return returnValue;
+}
+
+console.log(sum(1, 2));
+> 3
+console.log(sum(1, 2, 3));
+> 6
+console.log(sum(1, 2, 3, 4));
+> 10
 ```
 
 ### 12.3.2 関数実行時の使用
+関数の引数として渡す配列にスプレッド演算子を付与すると、配列の中身が展開されて引数として、    
+関数に渡されます。
+```JavaScript
+・ Math.maxで与えられた引数の最大値を確認
+const maxValue = Math.max(10, 5, 18, 9);
+console.log(maxValue);
+> 18
+
+・ 関数実行時のスプレッド演算子の利用
+const numArray = [10, 5, 18, 9];
+const maxValue = Math.max(...numArray);
+console.log(maxValue);
+> 18
+```
 
 ### 12.3.3 配列の複製に使用
+スプレッド演算子を使って、配列を複製した場合には、配列の**1階層目の値が、新しい配列の要素として複製(コピー)される**   
+ことになる。そのため、複製した配列の値を変更しても、元の配列には影響がない。    
+
+```JavaScript
+const original = ["元の値"];
+const duplicated = [...original];
+duplicated[0] = "変更後の値";
+console.log(`original[${original[0]}] duplicated[${duplicaated[0]}]`);
+> original[元の値] duplicated[変更後の値]
+
+・ 配列を異なる変数に再代入
+const original = ["元の値"];
+const notDuplicated = original;
+notDuplicated[0] = "変更後の値";
+console.log(`original[${original[0]}] duplicated[${duplicated[0]}]`);]
+> original[変更後の値] duplicated[変更後の値]
+```
 
 ### 12.3.4 配列の作成
+スプレッド演算子を使うと、配列をマージ(結合)したり、任意の位置に要素を追加した配列を簡単に作成できる。    
+```JavaScript
+配列の作成
+const arry1 = [10, 20, 30];
+const arry2 = [40, 50, 60];
+console.log([...arry1, ...arry2]);
+> [10, 20, 30, 40, 50, 60]
+
+console.log([...arry2, ...arry1]);
+> [40, 50, 60, 10, 20, 30]
+
+console.log([0, ...arry2, 70, ...arry1]);
+> [0, 40, 50, 60, 70, 10, 20, 30]
+```
 
 ### 12.3.5 オブジェクトでの使用
+スプレッド演算子は、基本的に反復可能なオブジェクトで使います。    
+ES2018以降ではオブジェクトに対しても使えるようになっています。
+```JavaScript
+スプレッド演算子を使ってオブジェクトを作成
+const obj1 = {prop1: 10, prop2: 20};
+const obj2 = {prop3: 30, prop4: 40};
+console.log({...obj1, ...obj2}); // オブジェクトのマージ
+> {prop1:10, prop2: 20, prop3: 30, prop4: 40}
+console.log({prop0: 0, ...obj2, prop5: 50});
+> {prop0: 0, prop3: 30, prop4: 40, prop5: 50}
+console.log({prop1: 0, ...obj1});
+> {prop1: 10, prop2: 20}
+```
