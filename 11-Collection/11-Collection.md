@@ -529,3 +529,69 @@ console.log(result);
 > 15;
 
 ```      
+
+### 11.1.5 静的メソッド
+Arrayコンストラクタにも、静的メソッドがあらかじめ用意されている。    
+
+***◆ from - 配列風オブジェクトや反復可能オブジェクトを配列に変換***
+**from** メソッドを使用すると、Setなどの反復オブジェクトやargumentsなどの配列風(array-like)オブジェクトから配列を作成できる。   
+
+```JavaScript
+・Setから配列を作成
+const set = new Set();
+set.add(1);
+set.add(2);
+set.add(3);
+
+const convertedArray = Array.from(set);
+console.log(convertedArray);
+> [1, 2, 3]
+```
+
+***◆ isArray - 配列かどうか判定***
+配列かどうかを調べるには、**isArray** メソッドを使う。    
+
+```JavaScript
+const set = new Set();
+console.log(Array.isArray(set));
+> false
+
+const converedArray = Array.from(set);
+console.log(Array.isArray(converedArray));
+> true
+```
+
+### 11.1.6 分割代入
+**分割代入**　とは **配列やオブジェクトの要素を直接、変数として取り出して使用する記法です。**    
+
+#### ◆ 配列の分割代入
+配列の分割代入では、右オペランドの配列の要素が左オペランドの変数(変数A,変数B)にそれぞれ、代入される。    
+左辺の変数は、通常の変数宣言を行った変数と同じように使うことができる。   
+
+```JavaScript
+[構文] 分割代入の記法(配列)
+let [変数A, 変数B = 初期値B] = 配列;
+
+(使用例)
+let arry = [1, 2, 3];
+let [x,y,z] = arry;
+console.log(x, y, z);
+> 1 2 3
+
+let [x1, z1] = arry;
+console.log(x1, z1);
+> 1, 3
+
+let x2;
+[x2] = arry;
+console.log(x2);
+> 1
+
+let [,,,a3 = 4] = arry;
+console.log(a3);
+> 4
+
+let [x4, ...rest] = arry;
+console.log(x4, rest);
+> 1 [2, 3]
+```
