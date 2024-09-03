@@ -166,4 +166,188 @@ for (const value of iterableObject) {
 ```
 
 #### ◆ コンストラクタにイテレータを設定
-TBD(639/996)
+```JavaScript
+function doubleIterator() {
+    let index = 0;
+    let arry = this;
+
+    return {
+        next() {
+            if (index < arry.length) {
+                return {
+                    done: false,
+                    value: arry[index++] * 2
+                }
+            } else {
+                return {
+                    done: true;
+                }
+            }
+        }
+    }
+}
+
+// イテレータ登録前の確認
+for (let item of [1, 2, 3]) {
+    console.log(item);
+}
+> 1
+> 2
+> 3
+
+Array.prototype[Symbol.iterator] = doubleIterator;
+
+for (let item of [1, 2, 3]) {
+    console.log(item);
+}
+> 2
+> 4
+> 6
+
+```
+
+## 12.2 ジェネレータ
+**ジェネレータ(ジェネレータ関数)** とは、イテレータと同様の機能を持つ**Generatorオブジェクト**を作成するための関数です。    
+**ジェネレータを使うとイテレータと同様の反復処理をより簡潔に記述できる。**
+
+### 12.2.1 ジェネレータ関数の記法
+ジェネレータ関数は、通常の関数宣言と異なり、ジェネレータ関数専用の表記法を使用する。    
+
+```JavaScript
+[構文] ジェネレータ関数の記法
+・ジェネレータ関数の宣言
+function* ジェネレータ関数() {
+    yield 値;
+    return 値;
+}
+
+・ジェネレータ関数の関数式
+let ジェネレータ関数 = function* () {
+    yield 値;
+    return 値;
+}
+
+・ジェネレータ関数の実行
+let Generatorオブジェクト = ジェネレータ関数();
+
+function* : ジェネレータ関数を宣言するには、関数キーワード(function)の後ろに(*)を記述する。    
+yield : ジェネレータ関数内のyield文は、イテレータのnextメソッドが呼び出されたときに{done:false, value:値} に一致するオブジェクトを返す。
+return : ジェネレータ関数内のreturn文は、イテレータのnextメソッドが呼び出されたときに{done: true, value:値}に一致するオブジェクトを返す。
+```
+```JavaScript
+・数値の1～3を取得するジェネレータ
+function* gen1to3() {
+    let index = 1;
+    yield index;
+    index++;
+    yield index;
+    index++;
+    return index;
+}
+
+const generator = gen1to3();
+console.log(generator.next());
+> {value: 1, done: false}
+console.log(generator.next());
+> {value: 2, done: false}
+console.log(generator.next());
+> {value: 3, done: true}
+
+・ 1つずつインクリメントした値を返すジェネレータ
+function* genIterator(max) {
+    let value = 0;
+    while(value < max) {
+        yield value++;
+    }
+}
+
+const iterator = genIterator(3);
+console.log(iterator.next());
+> {value: 0, done: false}
+console.log(iterator.next());
+> {value: 1, done: false}
+console.log(iterator.next());
+> {value: 2, done: false}
+console.log(iterator.next());
+> {value: undefined, done: true}
+
+```
+
+### 12.2.2 反復可能オブジェクトの作成
+ジェネレータ関数をオブジェクトのSymbol.iteratorプロパティに設定すれば、反復可能オブジェクトを作成することができる。   
+```JavaScript
+[構文] ジェネレータを使った反復可能オブジェクトの記法
+
+・オブジェクトに直接設定する場合
+const iterableObject = {
+    [Symbol.iterator]: function* () { }
+};
+
+・ES6のメソッドの省略記法
+const iterableObject = {
+    *[Symbol.iterator]() { }
+};
+
+・コンストラクタ関数に設定する場合(Arrayの場合)
+Array.prototype[Symbol.iterator] = function* () { }
+
+・クラスに設定する場合
+class IterableClass {
+    *[Symbol.iterator]() { }
+}
+```
+```JavaScript
+オブジェクトのプロパティをすべて列挙するIterableクラスを作成
+
+class Iterable {
+    *[Symbol.iterator]() {
+        for (let key in this) {
+            yield [key, this[key]];
+        }
+    }
+}
+
+const fruits = new Iterable();
+fruits.apple = "リンゴ";
+fruits.banana = "バナナ";
+for (const row of fruits) {
+    console.log(row[0], row[1]);
+}
+> apple リンゴ
+> banana バナナ
+
+Iterableクラスを継承して反復可能オブジェクトの作成
+
+class Person extends Iterable {
+    constructor(name, age, gender) {
+        super();
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+    }
+}
+
+const taro = new Person("太郎", 18, "男");
+for (const row of taro) {
+    console.log(row[0], row[1]);
+}
+> name 太郎
+> age 18
+> gender 男
+
+
+Generatorオブジェクトは反復可能なオブジェクトでもある
+function* fruits() {
+    yield "バナナ";
+    yield "リンゴ";
+    yield "メロン";
+}
+
+const iterableObject = fruits();
+for (const fruit of iterableObject) {
+    console.log(fruit);
+}
+> バナナ
+> リンゴ
+> メロン
+```
