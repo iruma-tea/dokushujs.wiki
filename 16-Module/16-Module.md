@@ -204,5 +204,115 @@ Promiseでラップされたものが渡される。
 
 ```JavaScript
 ・ モジュールの動的インポート
-TBD
+
+<script>
+
+    // Promiseオブジェクトでラップされたモジュールが渡される。 
+    let promise = import("./module.js");
+    promise.then(moduleObject => {
+        moduleObject.exportredFn();
+        > exportedFnが呼ばれました。
+    });
+
+    // await/asyncを使用することも可能
+    async function asyncFunction() {
+        let { exportedFn } = await import("./module.js");
+        exportedFn();
+        > exportedFnが呼ばれました。
+    }
+
+    asyncFunction();
+</script>
+
+(module.js)
+export function exportedFunction() {
+    console.log("exportedFnが呼ばれました。");
+}
+```
+
+## 16.4 モジュールの特徴
+
+### 16.4.1 トップレベルコードの実行
+モジュールを読み込んだとき、読み先のモジュールのトップレベルコードは、    
+初回読み込み時のみ実行される。
+
+### 16.4.2 スクリプトの実行タイミング
+\<script type="module"\>と記述した場合、その中(タグ内やJavaScriptファイル内)で記述されたコードは、    
+DOMツリーの構築後に実行される。    
+
+
+## 16.5 Strictモード
+**ES Moduleを有効にした場合、Strictモードが自動的に有効になる。**
+
+### 16.5.1 Strictモードの有効化
+Strictモードを有効にするには、ファイルまたは、関数の先頭で"use strict";を記述する。    
+
+```JavaScript
+[構文] Strictモードの有効化
+・ ファイルの先頭
+"use strict";
+
+・ 関数の先頭
+function strictFunction() {
+    "use strict"; // 関数の先頭
+}
+
+・ ES Moduleが有効なとき
+<script type="module">
+    /* Strictモードは有効です。 */
+</script>
+```
+
+### 16.5.2 Strictモードによる影響
+Strictモードが有効になると、コードの実行に次のような影響がでる。    
+
+- 将来的に使いそうなキーワードが予約後として確保される。
+- 宣言されていない変数への代入をエラーとする。
+- 書き込み不可のプロパティを変更しようとするとエラーが発生する。
+- 関数宣言にブロックスコープが適用される。
+- thisはプリミティブ値も許容するようになる。
+
+
+## 16.6 CommonJS
+**CommonJS** は、Node.jsで独自に採用されているモジュール管理システム。   
+現在、Node.jsも、ES Moduleを使ったモジュール管理の仕組みに移行しているため、
+新しくコードを記述するさいは、ES Moduleを積極的に採用すると良い。    
+
+### 16.1.1 CommonJSを使ったエクスポート
+CommonJSでのエクスポートでは、**exportsオブジェクト**、または**moduleオブジェクトのexportsプロパティ**に    
+対してエクスポートしたいプロパティを追加します。    
+
+```JavaScript
+[構文] Common.jsを使ったエクスポート
+
+・ exportsに追加
+exports exportedFunction = function() {
+    /** 関数をエクスポート */
+}
+
+・ module.exportsに追加
+module.exports.exportedVariable = "これはエクスポートされます。";
+```
+**exprtsはあくまでmodule.exportsを省略した形で記述できるようにしたものであり、最終的にmodule.exportsが参照している先のオブジェクトがエクスポート対象のモジュール、使用可能な変数や関数が格納されているオブジェクトとみなされる。**    
+そのため、オブジェクトリテラル{}を使ってエクスポートしたい関数や変数を定義したい場合には、module.exportsとexportsの参照先のオブジェクトを一致させるように注意。
+
+### 16.1.2 CommonJSを使ったインポート
+CommonJSでのインポートは、エクスポートに比べてシンプル。**require**という関数を使って、読込対象モジュールを指定する。
+
+```JavaScript
+[構文] CommonJSを使ったインポート
+
+const moduleObject = require("/path/to/module.js");
+
+moduleObject: 読み込んだファイル(module.js)のmodule.exportsが保持するオブジェクトが渡される。
+```
+```JavaScript
+(export-module.js)
+module.exports.exportedFunction = function() {
+    console.log("機能の読み込み確認");
+};
+
+(import-module.js)
+const moduleObject = require("./export-module.js");
+moduleObject.exportedFunction();
 ```
