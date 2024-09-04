@@ -128,3 +128,33 @@ Promiseによる非同期処理のハンドリングは上記のように記述�
   - resolve()が実行された場合には②のthenコールバック関数が呼び出される。
   - reject()が実行された場合には③のコールバック関数が実行される。
   - そして④は①または③のコールバック関数が終了すると呼び出される。
+
+```JavaScript
+・ Promiseによる非同期処理
+
+let instance = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        const rand = Math.floor(Math.random() * 11);
+        if (rand < 5) {
+            reject(rand); // 5未満の場合エラーとする
+        } else {
+            resolve(rand); // それ以外の時は、成功とする
+        }
+    }, 1000);
+});
+
+instance = instance.then(value => {
+    console.log(`5以上の値[${value}]が渡ってきました。`);
+});
+
+instance = instance.catch(errorValue => {
+    console.log(`5未満の値[${errorValue}]が渡ってきたためエラー表示`);
+});
+
+instance = instance.finally(() => {
+    console.log("処理を終了します。");
+}); 
+```
+
+### 13.2.2 Promiseチェーン
+TBD
