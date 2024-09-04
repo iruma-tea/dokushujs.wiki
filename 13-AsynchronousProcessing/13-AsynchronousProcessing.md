@@ -341,5 +341,151 @@ error: AggregateErrorという特殊なオブジェクトです。
 ```JavaScript
 Promise.anyの記述例
 
-TBD
+const myResolve = new Promise(resolve => {
+    setTimeout(() => {
+        resolve("resolveが呼ばれました。");
+        console.log("myResolveの実行が終了しました。");
+
+    }, 200);
+});
+
+const myReject = new Promise((_, reject) => {
+    setTimeout(() => {
+        reject("rejectが呼ばれました。");
+        console.log("myRejectの実行が終了しました。");
+    }, 100);
+});
+
+Promise.any([myReject, myResolve])
+    .then(value => {
+        console.log(value);
+    }).catch(error => {
+        console.log(error);
+    });
+
+myRejectの実行が終了しました。
+myResolveの実行が終了しました。
+resolveが呼ばれました。
+```
+
+#### ◇ Promise.allSettled
+**Promise.allSettled**は、すべてのPromiseインスタンスの状態がsettled(fulfilledまたは、rejected)になったときに、    
+thenメソッドに処理を移行する。
+
+```JavaScript
+[構文] Promise.allSettled
+Promise.allSettled(iterablePromises).then((arry) => {...})
+
+iterablePromises: Promiseインスタンスを含む反復可能オブジェクト(ArrayやSet)を設定します。
+arry: Promiseインスタンスの状態と値が対になって格納された配列が渡される。
+    [
+        {status: "fulfilled", value: "resolveの値"},
+        {status: "rejected", value: "rejectの値"}
+    ]
+戻り値: Promiseのインスタンスが返される。
+```
+```JavaScript
+・ Promise.allSettledの記述例
+
+const myResolve = new Promise(resolve => {
+    setTimeout(() => {
+        resolve("resolveが呼ばれました。");
+        console.log("myResolveの実行が終了しました。");
+    }, 200);
+});
+
+const myReject = new Promise((_, reject) => {
+    setTimeout(() => {
+        reject("rejectが呼ばれました。");
+        console.log("myRejectの実行が終了しました。");
+    }, 100);
+});
+
+Promise.allSettled([myReject, myResolve])
+    .then(arry => {
+        for(const {status, value, reason} of arry) {
+            console.log(`ステータス:[${status}],値:[${value}], エラー:[${reason}]`);
+        }
+    });
+
+> myRejectの実行が終了しました。
+> myResolveの実行が終了しました。
+> ステータス:[rejected],値:[undefined], エラー:[rejectが呼ばれました。]
+> ステータス:[fulfilled],値:[resolveが呼ばれました。], エラー:[undefined]
+```
+
+### 13.2.5 その他の静的メソッド
+
+#### ◇ Promise.resolve(引数)
+**Promise.resolve** は、fulfilledの状態のPromiseインスタンスを返す。    
+特定の処理を非同期処理として実行したい場合に使う。     
+
+```JavaScript
+・ Promise.resolveの使用例
+
+let val = 0;
+
+Promise.resolve().then(() => {
+    console.log(`valの値は[${val}]です。`);
+});
+
+val = 1;
+console.log("グローバルコンテキストの終了");
+
+> ローバルコンテキストの終了
+> valの値は[1]です。
+```
+
+#### ◇ Promise.reject(引数)
+**Promise.reject**　は、rejected状態のPromiseインスタンスを返す。    
+基本的にはPromise.resolveと同じであるが、エラーのみ非同期処理とする実装はほとんどないため、    
+参考程度に知っておくで良い。
+
+```JavaScript
+・ Promise.rejectedの使用例
+
+Promise.reject("エラーの理由").catch(error => {
+    console.log(error);
+});
+
+console.log("グローバルコンテキストの終了");
+
+> グローバルコンテキストの終了
+> エラーの理由
+> undefined
+```
+
+## 13.3 await/async
+ES2017のバージョンからawait/asyncキーワードを使用して、Promiseのthenより簡潔に記述できるようになった。     
+これにより、Promiseチェーンの記述を簡略化できる。     
+
+### 13.3.1 async
+**async** は、関数の先頭につけると、**非同期関数(AsyncFunction)**という特殊な関数を定義することができる。    
+記法は以下の通り。      
+
+```JavaScript
+[構文] async
+- 非同期関数の宣言
+async function 関数名() {...};
+
+- 無名関数やアロー関数の先頭にも付与できる
+someFunction(async() => {...});
+
+- オブジェクトやクラスのメソッドにも付与できる。
+class MyClass {
+    async method() {...}
+}
+const obj = { method: async function() {...}};
+```
+**非同期関数のreturnが返す値は必ずPromiseインスタンスになる。**   
+```Javascript
+・ asyncはPromiseを必ずかえす。
+async function asyncFunction() {
+    return "hello";
+}
+
+asyncFunction().then((returnValue) => {console.log(returnValue)});
+
+> hello
+
 ```
