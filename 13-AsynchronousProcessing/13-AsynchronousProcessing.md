@@ -157,4 +157,189 @@ instance = instance.finally(() => {
 ```
 
 ### 13.2.2 Promiseチェーン
+複数のPromiseを直列で実行する。**直列とは、前の非同期処理の完了を待って、次の非同期処理を実行する**ことを意味する。    
+複数のPromiseによって非同期処理を順番に実行していくことｗ**Promiseチェーン**と呼ぶ。
+
+```JavaScript
+[構文] Promiseチェーンの記述方法
+const Promiseインスタンス1 = new Promise(...);
+const Promiseインスタンス2 = new Promise(...);
+const Promiseインスタンス3 = new Promise(...);
+
+Promiseインスタンス1
+    .then(data1 => {return Promiseインスタンス2;})
+    .then(data2 => {return Promiseインスタンス3;})
+    .catch(error => {エラー発生の処理})
+    .finally(() => {終了の処理});
+```
+```JavaScript
+・ Promiseチェーンの記述例
+
+function promiseFactory(count) {
+    return new Promise((resolve,reject) => {
+        setTimeout(() => {
+            count++;
+            console.log(`${count}回目のコールです。時刻:[${new Date().toTimeString()}]`);
+            if (count === 3) {
+                reject(count);
+            } else {
+                resolve(count);
+            }
+        }, 1000);
+    });
+}
+
+promiseFactory(0)
+    .then(count => {return promiseFactory(count);})
+    .then(count => {return promiseFactory(count);})
+    .then(count => {return promiseFactory(count);})
+    .then(count => {return promiseFactory(count);})
+    .catch(errorCount => {
+        console.error(`エラーに飛びました。現在のカウントは${errorCount}です。`)
+    }).finally(() => {
+        console.log("処理を終了します。");
+    });
+
+> 1回目のコールです。時刻:[13:04:25 GMT+0900 (日本標準時)]
+> 2回目のコールです。時刻:[13:04:26 GMT+0900 (日本標準時)]
+> 3回目のコールです。時刻:[13:04:27 GMT+0900 (日本標準時)]
+> エラーに飛びました。現在のカウントは3です。
+> 処理を終了します
+```
+
+### 13.2.3 Promiseの状態管理
+**Promise**のインスタンスは、内部で現在の状態(ステート)を管理し、これによって、    
+Promiseのメソッド(catchやthen)などの呼び出しを制御している。    
+
+|ステータス|説明|
+|:---|:----|
+|pending|resolve,rejectが呼び出される前の状態|
+|fulfilled|resolveが呼び出された状態|
+|rejected|rejectが呼び出された状態|
+
+Promiseのステータスの状態は、Promiseインスタンスをコンソールに出力することで確認できる。
+
+```JavaScript
+・ Promiseインスタンスのステータスを確認
+
+let promResolve, promReject;
+
+const prom = new Promise((resolve, reject) => {
+    promResolve = resolve;
+    promReject = reject;
+});
+
+console.log(prom);
+> Promise {<pending>}
+
+promResolve("引数");
+// promReject();
+
+console.log(prom);
+> Promise {<fulfilled>: "引数"}
+```
+
+### 13.2.4 Promiseを使った並列処理
+Promiseの静的メソッドを使って、非同期処理を並列で行う。     
+
+#### ◇ Promise.all
+すべての非同期処理を並列に実行し、すべての完了を待ってから次の処理を行いたい場合に、**Promise.all**を使用する。    
+
+```JavaScript
+[構文] Promise.allの記法
+Promise.all(iterablePromises)
+    .then((resolvedArray) => {....})
+    .catch((error) => {...})
+
+iterablePromises: Promiseインスタンスを含む反復可能オブジェクト(ArrayやSet)を設定する。     
+resolvedArray: iterablePromisesに格納された各Promiseのresolveの実引数が格納された配列となって渡されてきます。
+この配列の順番はiterablePromisesに格納されているPromiseの順番に一致します。
+error: 最初にrejectedになったインスタンスのrejectの引数の値が渡ってくる。
+戻り値: Promiseのインスタンスが返される。
+```
+```JavaScript
+・ Promise.allの記述例
+
+function wait(ms) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log(`${ms}msの処理が完了しました。`);
+            resolve(ms);
+        }, ms);
+    });
+}
+
+const wait400 = wait(400);
+const wait500 = wait(500);
+const wait600 = wait(600);
+
+Promise.all([wait500, wait600, wait400])
+    .then(([resolved500, resolved600, resolved400]) => {
+        console.log("すべてのPromiseが完了しました。");
+        console.log(resolved500, resolved600, resolved400)
+    });
+```
+
+#### ◇ Promise.race
+**Promise.race**は、複数のPromiseインスタンスの何れかの状態が、settled(fulfilledまたはrejected)になったとき、     
+Promise.raceに続くthenメソッドまたはcatchメソッドを実行する
+
+```JavaScript
+[構文] Promise.raceの記法
+Promise.race(iterablePromises)
+    .then((firstResolvedValue) => {...})
+    .catch((error) => {...})
+
+iterablePromises: Promiseインスタンスを含む反復可能なオブジェクト(ArrayやSet)を設定する。
+firstResolvedValue: 最初にfulfilledになってインスタンスのresolveの引数の値が渡される。
+error: 最初にrejectedになったインスタンスのrejectの引数の値が渡される。
+戻り値: Promise.allSettledのインスタンスが返却される。
+```
+```JavaScript
+・ Promise.raceの記述例
+const myResolve = new Promise(resolve => {
+    setTimeout(() => {
+        resolve("resolveが呼ばれました。");
+        console.log("myResolveの実行が終了しました。");
+    }, 100);
+});
+
+const myReject = new Promise((_, reject) => {
+    setTimeout(() => {
+        reject("rejectが呼ばれました。");
+        console.log("myRejectの実行が終了しました。");
+    }, 200)
+});
+
+Promise.race([myResolve, myReject])
+    .then(value => {
+        console.log(value);
+    }).catch(value => {
+        console.log(value);
+    });
+
+> myResolveの実行が終了しました。
+> resolveが呼ばれました。
+> myRejectの実行が終了しました。
+```
+
+#### ◇ Promise.any
+**Promise.any**は、複数のPromiseインスタンスの何れかがfulfilledになったタイミングでthenメソッドに処理を移す。    
+また、すべてのインスタンスの状態がrejectedになったときに、catchメソッドを実行する    
+
+```JavaScript
+[構文] Promise.anyの記法
+Promise.any(iterablePromises)
+    .then((resolvedValue) => {...})
+    .catch((error) => {...});
+
+iterablePromises: Promiseインスタンスを含む反復可能オブジェクト(ArrayやSet)を設定する。
+resolvedValue: 最初にfulfilledになったインスタンスのresolveの引数の値が渡されてきます。
+error: AggregateErrorという特殊なオブジェクトです。
+戻り値: Promiseのインスタンスが返される。
+```
+```JavaScript
+Promise.anyの記述例
+
 TBD
+```
