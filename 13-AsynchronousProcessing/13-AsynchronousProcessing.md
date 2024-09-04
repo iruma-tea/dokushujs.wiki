@@ -489,3 +489,144 @@ asyncFunction().then((returnValue) => {console.log(returnValue)});
 > hello
 
 ```
+
+### 13.3.2 await
+**await**は、Promiseインスタンスの前に記述することで、**Promiseのステータスがsettled(fulfilledまたはrejected)になるまで、後続のコードの実行を待機する**なお、awaitは非同期関数内(async function)でしか使用できない。
+
+```JavaScript
+[構文] awaitの記法
+async function 関数名() {
+    let resolvedValue = await prom;
+}
+
+prom: Promiseインスタンス。
+resolvedValue: Promiseインスタンス内でのresolveの実引数の値がawaitの結果として返される。
+
+awaitは、Promise内のresolveの実引数の値を取り出す役割もある。
+```
+```JavaScript
+・ awaitはresolveの実引数の値を取り出す。
+
+const prom = new Promise(resolve => {
+    setTimeout(() => resolve("この値を取り出す。"), 1000);
+});
+
+async function asyncFunction() {
+    const value = await prom;
+    console.log(value);
+}
+
+asyncFunction();
+> この値を取り出す。
+
+・ Promiseがrejectedになった場合
+async function throwError() {
+    try {
+        await Promise.reject("Promiseが失敗しました。");
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+throwError();
+> Promiseが失敗しました。
+```
+```JavaScript
+・ await/asyncを使ったPromiseチェーンの置き換え
+function promiseFactory(count) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            count++;
+            console.log(`${count}回目のコールです。時刻:[${new Date().toTimeString()}]`);
+
+            if (count === 3) {
+                reject(count);
+            } else {
+                resolve(count);
+            }
+        }, 1000);
+    });
+}
+
+async function execute() {
+    try {
+        let count = await promiseFactory(0);
+        count = await promiseFactory(count);
+        count = await promiseFactory(count);
+        count = await promiseFactory(count);
+    } catch (errorCount) {
+        console.error(`エラーに飛びました。現在のカウントは${errorCount}です。`);
+    } finally {
+        console.log("処理を終了します。");
+    }
+}
+
+execute();
+
+> 1回目のコールです。時刻:[19:17:35 GMT+0900 (日本標準時)]
+> 2回目のコールです。時刻:[19:17:36 GMT+0900 (日本標準時)]
+> 3回目のコールです。時刻:[19:17:37 GMT+0900 (日本標準時)]
+> エラーに飛びました。現在のカウントは3です。
+> 処理を終了します。
+```
+
+## 13.4 Fetch
+**サーバーからデータやファイルを取得する**ときに使う、Web APIの一種。   
+fetch関数は非同期処理となるため、取得したデータを使って処理する場合、Promiseやawait/asyncを使ってコードを記述する。   
+
+```JavaScript
+[構文] fetchの記法
+fetch("リクエストURL"[, data])
+    .then(response => response.json())
+    .then(data => {取得したJSONを使って処理を行うコード});
+
+リクエストURL: リクエストを送信する先のURLを文字列で渡す。
+戻り値： fetch関数を実行すると、response(Responseオブジェクト)がPromiseにラップされた値で返される。
+data: リクエスト送信時の設定をオブジェクトにして渡す。代表的なプロパティは以下の通り。
+    |プロパティ|説明|
+    |method|POST | GET | PUT | DELETE |などのリクエストメソッドを文字列で指定する。初期値はGET|
+    |headers|リクエストヘッダーを変更するときに設定する。(オブジェクト形式)|
+    |body|リクエストのbody部を挿入したい値を設定する|
+
+response: サーバから返された情報を保持するResponseオブジェクト。
+    |プロパティ|説明|
+    |Response.ok|200～299のHTTPステータスがサーバーから返された場合は、リクエスト成功としてtrueが格納されている。それ以外はリクエストの失敗としてfalseが返る。|
+    |Response.status|HTTPステータスが格納されている|
+    |Response.headers|レスポンスヘッダーの情報がオブジェクトで格納されている。|
+    |メソッド|説明|
+    |Response.json()|レスポンスで返ってきたJSON文字列を処理する時に使う。|
+    |Response.blob()|バイナリーデータ(0と1の羅列)を含むレスポンスを処理するときに使う。|
+    |Response.text()|レスポンスの文字列を取得するときに使う。|
+
+```
+```JavaScript
+・ fetchを使ったJSONの取得
+(取得データ(sample.json))
+[
+    {"key": "apple", "value": "リンゴ"},
+    {"key": "orange", "value": "オレンジ"},
+    {"key": "melon", "value": "メロン"}
+]
+
+<script>
+    fetch("sample.json");
+        .then(response => response.json())
+        .then(data => {
+            for (const {key, value} of data) {
+                console.log(key + ":" + value);
+            }
+        });
+    
+    /* await/asyncを使用した場合 */
+
+    async function myFetch() {
+        const response = await fetch("sample.json");
+        const data = await response.json();
+        for (const {key, value} of data) {
+            console.log(key + ":" + value);
+        }
+    }
+    myFetch();
+</script>
+
+```
