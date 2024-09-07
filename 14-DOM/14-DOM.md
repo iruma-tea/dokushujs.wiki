@@ -95,12 +95,129 @@ getElementById,getElementsByClassName,getElementsByName,getElementsByTagNameは�
 |.classAttr|.target <br /> \<div class="target"\>タグ\</div\>|classの属性値(clsAttr)に一致する|
 |[attr]|[disabled] <br /> \<input disalbed\>|属性値(attr)に一致する|
 |[attr="value"]|[type="password"] <br /> \<input type="password"\>|属性名(attr)の属性値(value)に一致する|
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
+|[attr^="value"]|[href^="http"] <br /> href属性の値がhttpから始まる要素に一致する<br/> \<a href="http://example.com"\>リンク\</a\>|属性名(attr)の属性値(value)に先頭一致する|
+|[attr$="value"]|[href$="pdf"]<br/>href属性の値がpdfで終わる要素一致する<br/>\<a href="/sample.pdf">PDFリンク\</a>|属性名(attr)の属性値(value)に後方一致する|
+|[attr*="value"]|[name*=text]<br/>name属性にtextを含む要素が一致する<br/> \<input name="text-1"\> <br/>\<input name="text-2"\>|属性名(attr)の属性値(value)に部分一致する|
+|S1,S2|div, .cls<br/>以下のいれずれのHTMLに一致する<br/> \<div\>\</div\><br/>\<p class="cls"\>\</p\>|セレクタ(S1)またはセレクタ(S2)に一致する。セレクタにおけるOR条件|
+|S1S2|.cls1.cls2<br/>クラス属性にcls1,cls2がついている要素(\<h1\>)に一致する<br/> \<div class="cls1"\><br />\<h1 class="cls1 cls2"\><br/>\<span\>\</span\><br/>\</h1\><br/>\</div\>|セレクタ(S1)かつセレクタ(S2)に一致する。セレクタにおけるAND条件|
+|S1 S2|div span<br/> \<div\>に含まれる\<span\>が一致する。\<div\><br/>\<h1\><br/>\<span\>\</span\><br/>\</h1\><br/>\</div\>|セレクタ(S1)内のセレクタ(S2)に一致する。|
+|S1 > S2|div > h1<br/>\<div\>の子要素\<h1\>に一致する。<br/>\<div\><br/>\<h1\>\</h1\><br/>\</div\>|セレクタ(S1)の子要素にあたるセレクタ(S2)に一致する。|
+|S1 + S2|div + h1<br/>\<div\>の直後の\<h1\>に一致する。<br/> \<div\>\</div\><br/>\<h1\>\</h1\>|セレクタ(S1)の直後にあるセレクタ(S2)に一致する。|
+|S1 ~ S2|div ~ h1 <br /> \<div\>の兄弟、かつ後に一致する\<h1\>に一致する。<br/> \<div\>\</div\><br/>\<span\>\</span\><br/>\<h1\>\</h1\>|セレクタ(S1)の兄弟関係でS1よりも後にあるセレクタ(S2)に一致する。|
+
+```JavaScript
+・ セレクタAPIを使ったElementの取得
+
+<section id="container">
+    <span class="target-cls"></span>
+    <div class="list">
+        <input name="child1" />
+        <input name="child2" />
+    </div>
+    <p class="target-cls"></p>
+</section>
+
+<script>
+    const elById = document.querySelector("#container");
+
+    const elsByCls = document.querySelectorAll(".target-cls");
+    const elByCls = doucment.querySelector(".target-cls");
+
+    const elsByName = document.querySelectorAll('[name="child1"]')
+
+    const elsByTag = document.querySelectorAll("p");
+</script>
+
+```
+
+### 14.1.5 祖先要素にさかのぼって検索する
+**closest** メソッドを使うと、親とその親(祖先)と順々にさかのぼって最初に一致する要素(**祖先要素と呼びます**)を取得できる。    
+
+```JavaScript
+[構文]closest メソッド
+
+let closestElement = element.closest(selector);
+
+closestElement: 自要素(element)の祖先要素をさかのぼって検索したときに最初にセレクタ文字列(selector)に一致するElementを返す。
+element: Elementオブジェクトを設定する。
+selector: セレクタ文字列を設定する。
+```
+
+```JavaScript
+・ closestメソッドは祖先要素をさかのぼって検索する
+
+<section style="background-color: yellow;">
+    これは祖先要素です。
+    <div>
+        <sapn id="target"></span>
+    </div>
+</section>
+<section style="background-color: orange;">
+    これは祖先要素ではありません。
+</section>
+
+<script>
+    setTimeout(() => {
+        const target = document.querySelector("#target");
+        const section = target.closest("section");
+        section.prepend("発見 -> ");
+    }, 2000);
+</script>
+```
+
+### 14.1.6 DOMツリーの構築後にコードを実行
+**JavaScriptコードを実行時に、まだDOMツリー上に読み込まれていないHTMLタグにはアクセスできない為、注意。**
+
+```JavaScript
+・ DOMツリー上に要素がない場合はエラーとなる
+
+<div id="before">この要素はscriptタグより前にあるため取得可能です。</div>
+
+<script>
+    const beforeEl = document.querySelector("#before");
+    console.log(beforeEl.textContent);
+    > この要素はscriptタグより前にあるため取得可能です。
+
+    const afterEl = doucment.querySelector("#after");
+    console.log(afterEl.textContent);
+    > Uncaugt TypeError: Cannnot read property "textContent" of null;
+</script>
+
+<div id="after">この要素はscritタグより後にあるため取得できません。</div>
+
+```
+
+#### ◇ HTML要素が取得できない場合の対処方法
+- scriptタグを<body>の閉じるタグの直前に記述する。
+  ```JavaScript
+  <html>
+    <body>
+        <!--
+            HTMLタグの記述
+        -->
+        <script>/*JavaScriptの実行*/</script>
+    </body>
+  </html> 
+  ```
+- DOMContentLoadedイベントまたは、loadイベント内でコードを実行する。
+    ```JavaScript
+    <html>
+        <body>
+            <script>
+                doucment.addEventListener("DOMContentLoaded", () => {
+                    /* この関数内のコードはDOMツリー全体の構築が完了してから実行される */
+                    const afterEl = document.querySelector("#after");
+                    console.log(afterEl.textContent);
+                    > scriptタグの後に記述したHTMLタグも取得可能です。
+                });
+            </script>
+            <div id="after">scriptタグの後に記述したHTMLタグも取得可能です。</div>
+        </body>
+    </html>
+    ```
+- defer属性をscriptタグに付与する。    
+    scriptタグに**defer属性**をつけるとことで、DOMツリーの構築後にコードを実行できる。    
+    また、deferが付いたscriptタグが複数ある場合には、scriptタグの記述順でコードが実行される。
+- scriptタグにtype="module"を追加する。   
+    \<script type="module"\>とした場合には、defer属性を付与したときと同じ挙動になる。そのため、この場合も    
+    DOMツリーの構築は全て完了した状態でJavaScriptコードが実行される。
