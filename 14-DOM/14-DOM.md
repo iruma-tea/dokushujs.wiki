@@ -131,6 +131,7 @@ getElementById,getElementsByClassName,getElementsByName,getElementsByTagNameは�
 ```
 
 ### 14.1.5 祖先要素にさかのぼって検索する
+<<<<<<< HEAD
 **closest** メソッドを使うと、親とその親(祖先)と順々にさかのぼって最初に一致する要素(**祖先要素と呼びます**)を取得できる。    
 
 ```JavaScript
@@ -221,3 +222,6 @@ selector: セレクタ文字列を設定する。
 - scriptタグにtype="module"を追加する。   
     \<script type="module"\>とした場合には、defer属性を付与したときと同じ挙動になる。そのため、この場合も    
     DOMツリーの構築は全て完了した状態でJavaScriptコードが実行される。
+=======
+TBD
+>>>>>>> e36971de68115abb52e2197e21b0c93e5a2d1f12
