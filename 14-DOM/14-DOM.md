@@ -95,12 +95,40 @@ getElementById,getElementsByClassName,getElementsByName,getElementsByTagNameは�
 |.classAttr|.target <br /> \<div class="target"\>タグ\</div\>|classの属性値(clsAttr)に一致する|
 |[attr]|[disabled] <br /> \<input disalbed\>|属性値(attr)に一致する|
 |[attr="value"]|[type="password"] <br /> \<input type="password"\>|属性名(attr)の属性値(value)に一致する|
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
-|TBD|||
+|[attr^="value"]|[href^="http"] <br /> href属性の値がhttpから始まる要素に一致する<br/> \<a href="http://example.com"\>リンク\</a\>|属性名(attr)の属性値(value)に先頭一致する|
+|[attr$="value"]|[href$="pdf"]<br/>href属性の値がpdfで終わる要素一致する<br/>\<a href="/sample.pdf">PDFリンク\</a>|属性名(attr)の属性値(value)に後方一致する|
+|[attr*="value"]|[name*=text]<br/>name属性にtextを含む要素が一致する<br/> \<input name="text-1"\> <br/>\<input name="text-2"\>|属性名(attr)の属性値(value)に部分一致する|
+|S1,S2|div, .cls<br/>以下のいれずれのHTMLに一致する<br/> \<div\>\</div\><br/>\<p class="cls"\>\</p\>|セレクタ(S1)またはセレクタ(S2)に一致する。セレクタにおけるOR条件|
+|S1S2|.cls1.cls2<br/>クラス属性にcls1,cls2がついている要素(\<h1\>)に一致する<br/> \<div class="cls1"\><br />\<h1 class="cls1 cls2"\><br/>\<span\>\</span\><br/>\</h1\><br/>\</div\>|セレクタ(S1)かつセレクタ(S2)に一致する。セレクタにおけるAND条件|
+|S1 S2|div span<br/> \<div\>に含まれる\<span\>が一致する。\<div\><br/>\<h1\><br/>\<span\>\</span\><br/>\</h1\><br/>\</div\>|セレクタ(S1)内のセレクタ(S2)に一致する。|
+|S1 > S2|div > h1<br/>\<div\>の子要素\<h1\>に一致する。<br/>\<div\><br/>\<h1\>\</h1\><br/>\</div\>|セレクタ(S1)の子要素にあたるセレクタ(S2)に一致する。|
+|S1 + S2|div + h1<br/>\<div\>の直後の\<h1\>に一致する。<br/> \<div\>\</div\><br/>\<h1\>\</h1\>|セレクタ(S1)の直後にあるセレクタ(S2)に一致する。|
+|S1 ~ S2|div ~ h1 <br /> \<div\>の兄弟、かつ後に一致する\<h1\>に一致する。<br/> \<div\>\</div\><br/>\<span\>\</span\><br/>\<h1\>\</h1\>|セレクタ(S1)の兄弟関係でS1よりも後にあるセレクタ(S2)に一致する。|
+
+```JavaScript
+・ セレクタAPIを使ったElementの取得
+
+<section id="container">
+    <span class="target-cls"></span>
+    <div class="list">
+        <input name="child1" />
+        <input name="child2" />
+    </div>
+    <p class="target-cls"></p>
+</section>
+
+<script>
+    const elById = document.querySelector("#container");
+
+    const elsByCls = document.querySelectorAll(".target-cls");
+    const elByCls = doucment.querySelector(".target-cls");
+
+    const elsByName = document.querySelectorAll('[name="child1"]')
+
+    const elsByTag = document.querySelectorAll("p");
+</script>
+
+```
+
+### 14.1.5 祖先要素にさかのぼって検索する
+TBD
