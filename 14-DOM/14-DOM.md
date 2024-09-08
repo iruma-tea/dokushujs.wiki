@@ -338,3 +338,77 @@ HTMLタグで囲まれた文字列や子要素を取得・変更するときに�
     </script>
 </body>
 ```
+
+### 14.2.3 要素の追加・削除
+querySelectorで取得した要素やcreateElementで作成した要素を他の要素に追加するには、    
+以下のメソッドを使用する。追加する位置などによってメソッドを使い分けてください。    
+
+|メソッド|説明|導入場所|
+|:---|:---|:---|
+|element.append<br/>(node1[,node2, ...])|要素(element)内の**最後**の子要素としてNode(Elementを含むNode)を挿入する<br/>Node以外に文字列の挿入も可能|\<div\><br/>\<span\>\</span\><br>\<!--ここに挿入 --\> <br />\</div\>|
+|element.prepend<br />(node1[,node2, ...])|要素(element)内の**最初**の子要素としてNode(Elementを含むNode)を挿入する<br/>Node以外に文字列の挿入も可能|\<div\><br/>\<!--ここに挿入 --\> <br />\<span\>\</span\><br>\</div\>|
+|element.before<br />(node1[,node2, ...])|要素(element)内の**直前**の子要素としてNode(Elementを含むNode)を挿入する<br/>Node以外に文字列の挿入も可能|\<!--ここに挿入 --\> <br /><div\><br/>\<span\>\</span\><br>\</div\>|
+|element.after<br/>(node1[,node2, ...])|要素(element)内の**直後**の子要素としてNode(Elementを含むNode)を挿入する<br/>Node以外に文字列の挿入も可能|<div\><br/>\<span\>\</span\><br>\</div\><br />\<!--ここに挿入 --\> |
+|targetElement.insertAdjacentElement(position, htmlStr)|要素(targetElement)からの相対的な位置(position)(※1)を指定して<br/>Elementオブジェクト(element)を挿入する。|\<!-- beforebegin --\><br/> \<div\><br/>\<!-- afterbegin --\><br />\<span\>\</span\><br/>\<!-- beforeend --\><br/>\</div\><br/>\<!-- afterend --\>|
+|targetElement.insertAdjacentHTML(position, htmlStr)|要素(targetElement)からの相対的な位置(position)(※1)を指定して<br/>HTML文字列(htmlStr)を挿入する。HTML文字列はHTMLに解釈されて画面に表示される。|〃|
+|targetElement.insertAdjacentText(positon, str)|要素(targetElement)からの相対的な位置(position)(※1)を指定して<br/>文字列(Str)を挿入する。HTMLタグはただのテキストとして解釈される。|〃|
+
+(※1) positoin
+|指定値|説明|
+|:---|:---|
+|beforebegin|targetElementの直前|
+|afterbegin|targetElementの開始タグ直後|
+|beforeend|targetElementの終了タグ直前|
+|afterend|targetElementの直後|
+
+```JavaScript
+・divタグに対応するElementのメソッド
+
+const div = document.querySelector("div")
+div.append("");
+```
+
+|メソッド|説明|削除対象|
+|:---|:---|:---|
+|element.remove()|自要素(element)を削除する|\<div\>\<!-- 削除対象 --\><br/>\<span\>\</span\><br/>\</div\>|
+
+
+### 14.2.4 要素の属性の取得・変更
+要素の属性の取得・変更(Elementのメソッド)
+
+|メソッド|説明|
+|:---|:---|
+|getAttribute(name)|属性(name)の値を取得する|
+|getAttributeNames()|属性名の一覧を取得する|
+|setAttribute(name, value)|属性(name)に値(value)を設定する|
+|removeAttribute(name)|属性(name)を削除する|
+|toggleAttribute(name)|属性(name)の取り外しを行う|
+|hasAttributes()|属性を持っているか確認する。何かしらの属性を保持している場合にはtrue、保持していない場合はfalseを返す|
+|hasAttribute(name)|特定の属性(name)を持っているか確認する。保持している場合にはtrue、保持していない場合はfalseを返す|
+
+```JavaScript
+・ アンカータグのリンク先をGoogleに変更
+
+<a>Googleへ</a>
+<script>
+    const link = doucment.querySelector("a");
+    link.setAttribute("href", "https://google.com");
+</script>
+```
+
+#### ◇ データ属性
+**データ属性**は、ユーザーが独自で値を保持するためのHTML属性である。    
+**データ属性は、data-\*のような形式で表される。**   
+JavaScriptからデータ属性へアクセスするときは**dataset**という特別なプロパティを通してアクセスする。   
+
+```JavaScript
+// データ属性の取得・変更
+<div id="sum" data-base-val1="10" data-base-val2="20"></div>
+<script>
+    const sum = document.querySelector("#sum");
+    const val1 = Number(sum.dataset.baseVal1); // データ属性値を取得 "-"はキャメルケースとして表現する。
+    const val2 = Number(sum.dataset.baseVal2);
+    sum.dataset.sumVal = val1 + val2; // データ属性の追加も可能
+    sum.textContent = val1 + val2;
+</script>
+```
