@@ -1,1 +1,225 @@
 # 15. イベント
+JavaScriptでは、何らかの契機でブラウザから発生した通知をイベントとして受け取る。     
+イベントには、クリック操作やスクロール操作、フォームへの入力などのユーザー起因のイベントや画面ロードの完了などの   
+ブラウザ起因のイベントがある。    
+JavaScriptでイベントの発生を検知し、何らかの処理を実行するには、イベントが発生したときに実行される関数(**アクションと呼びます**)を**イベントハンドラ**まはた、**イベントリスナ**に登録する。
+
+JavaScriptでイベントを登録する2つの方法
+- イベントハンドラにアクションを登録する。
+- イベントリスナにアクションを登録する。
+
+## 15.1 イベントハンドラ
+
+### 15.1.1 イベントハンドラの登録
+**イベントハンドラ**とは、イベントが発生したときに実行される関数(アクション)のこと。    
+Windowオブジェクト(window)、Elementオブジェクト、Documentオブジェクト(document)などのonから始まるプロパティに対して、    
+アクションを設定することで、イベント発生時に特定の処理を実行できる。    
+
+```JavaScript
+[構文]イベントハンドラの登録方法
+EventTarget.on{イベントタイプ}=action;
+
+EventTarget: この要素でイベントが発生したときに、登録された関数(action)が実行される。Elementオブジェクト、window、documentなどが使用可能。
+
+on{イベントタイプ}: イベントタイプにはclickなどが入る。例えば、 クリックイベントの場合はonclickになる。
+
+action: イベント発生時に実行したい関数を登録する。名前付き関数、または無名関数、アロー関数を登録できる。   
+また、actionの第一引数はEventオブジェクトが渡される。
+```
+```JavaScript
+・ クリック操作を検知するイベントハンドラの登録
+
+<div>
+    <button id="minus">-</button>
+    <span id="number">0</span>
+    <button id="plus">+</button>
+    <script>
+        let count = 0;
+        // Elementの取得
+        const number = document.querySelector("#number");
+        const plusBtn = document.querySelector("#plus");
+        const minusBtn = document.querySelector("#minus");
+
+        plusBtn.onclick = function(event) {
+            count++;
+            number.textContent = count;
+        };
+
+        minusBtn.onclick = function(event) {
+            count--;
+            number.textContent = count;
+        };
+    </script>
+</div>
+```
+
+### 15.1.2 イベントハンドラの解除
+イベントハンドラをnullで初期化することによって、登録したアクションを解除できる。
+
+```JavaScript
+[構文]イベントハンドラの解除方法
+EventTarget.on{イベントタイプ} = null;
+```
+```JavaScript
+・ ボタンに登録したアクションを解除
+<button>アラート</botton>
+
+<script>
+    const btn = document.querySelector("botton");
+    btn.onclick = function() {
+        alert("アラート!");
+    }
+
+    btn.onclick = null;
+</script>
+```
+
+## 15.2 イベントリスナ
+**イベントリスナ**とは**イベントにアクションを紐づける仕組みのこと**    
+イベントが発火するとイベントに登録されたアクションが実行される点はイベントハンドラと同じであるが、    
+次の3つの点が異なる。
+
+- オプション指定が可能
+  - アクションが実行される条件をオプションで指定できる。
+- 複数のアクション(関数)の登録が可能
+  - 複数のアクションを個別に登録できる。
+- アクション毎に登録解除が可能
+  - 複数のアクションを個別に解除できる。
+
+### 15.2.1 イベントリスナの登録
+イベントリスナを登録するには、**addEventListener**メソッドを使う。
+
+```JavaScript
+[構文] イベントリスナとアクション(関数)を登録
+EventTarget.addEventListener("イベントタイプ",action[,options]);
+
+EventTarget: この要素でイベントが発生するときに、登録された関数(action)が実行される。Elementオブジェクトやwindow、documentなどが使用可能です。     
+
+"イベントタイプ": イベントタイプを文字列を入力する。onは先頭につかない。例えば、クリックイベントの場合、clickとなる。
+
+action: イベント発生時に実行したい関数を登録する。名前付き関数、無名関数、アロー関数を登録できる。また、actionの第一引数には、Eventオブジェクトが渡される。
+
+options: optionsではイベントリスナの挙動の設定を行うことができる。真偽値またはオブジェクトを設定可能。(※)
+```
+(※) optionsのプロパティ
+|プロパティ|説明|
+|:---|:---|
+|capture|登録されたアクションをキャプチャリングフェーズで実行する。デフォルトはfalse。|
+|once|アクションの実行を一度きりとする場合にtrueを渡す。実行後は自動的にアクションは削除される。デフォルトはfalse。|
+|passive|trueとした場合には、パッシブリスナが有効になる。パッシブリスナが有効な状態では、アクション内で呼び出される**Event.preventDefault**はブラウザのデフォルト処理を停止しない。|
+
+```JavaScript
+<div>
+    <button id="minus">-</button>
+    <span id="number">0</span>
+    <button id="plus">+</button>
+</div>
+<script>
+    let count = 0;
+
+    // Elementの取得
+    const number = document.querySelector("#number");
+    const plusBtn = document.querySelector("#plus");
+    const minusBtn = document.querySelector("#minus");
+
+    plusBtn.addEventListener("click", function(event) {
+        count++;
+        number.textContent = count;
+    });
+
+    minusBtn.addEventListener("click", function(event) {
+        count--;
+        number.textContent = count;
+    });
+</script>
+```
+
+### 15.2.2 複数のイベントリスナを登録
+イベントリスナを使うと、複数のアクションをイベントに紐づけることができる。    
+なお、イベントハンドラに直接登録するときは関数を一つのしか登録できない。   
+
+```JavaScript
+・ 複数のアクションをイベントリスナとして登録
+<div>この要素の色が変わります。</div>
+<button id="color">文字色の変更</button>
+<button id="bg-color">背景色の変更</button>
+<button id="all-color">文字色と背景色の変更</button>
+<button id="reset-color">リセット</button>
+
+<script>
+    const targetEl = document.querySelector("div");
+    const colorBtn = document.querySelector("#color");
+    const bgColorBtn = document.querySelector("#bg-color");
+    const allColorBtn = document.querySelector("#all-color");
+    const resetBtn = document.querySelector("#reset-color");
+
+    function colorChange(event) {
+        targetEl.style.color = "#ff0000";
+    }
+
+    function bgColorChange(event) {
+        targetEl.style.backgroundColor = "blue";
+    }
+
+    function reset(event) {
+        targetE1.style.backgroundColor = "";
+        targetE1.style.color = "";
+    }
+
+    colorBtn.addEventListener("click", colorChange);
+    bgColorBtn.addEventListener("click", bgColorChange);
+    allColorBtn.addEventListener("click", colorChange);
+    allColorBtn.addEventListener("click", bgColorChange);
+    resetBtn.addEventListener("click", reset);
+</script>
+```
+
+### 15.2.3 イベントリスナの解除
+**removeEventListener**メソッドを使用することで、登録したアクションの解除を行う。   
+
+```JavaScript
+[構文]removeEventListenerの記法
+EventTarget.removeEventListener("イベントタイプ", action);
+
+EventTarget : addEventListenerでイベントリスナの登録時に渡した要素と同じ要素を指定する。
+action: addEventListenerでイベントリスナの登録時に渡したのと同じ関数への参照を渡すことで、その関数をイベントリスナの対象から除外する。
+```
+```JavaScript
+・ アクション解除の例
+<div>色は変わりません。</div>
+<button id="color">文字色の変更</button>
+
+<script>
+    const targetEl = document.querySelector("div");
+    const colorBtn = document.querySelector("#color");
+
+    function colorChange(evnet) {
+        targetEl.style.color = "#ff0000";
+    }
+
+    colorBtn.addEventListener("click", colorChange);
+    colorBtn.removeEventListener("click", colorChange);
+</script>
+```
+
+#### ◇ HTMLの属性にアクションを登録する方法(非推奨)
+```HTML
+<button onclick="alert('ボタンがクリックされました。')">ボタン</button>
+```
+ただし、この方法ではHTMLファイル内にJavaScripコードを記述するため、プロジェクトが大きくなってくると、   
+コードを整理するのが困難になってくるため、基本的にはイベントハンドラやイベントリスナに対してアクションを追加する。
+
+
+## 15.3 イベントの伝播
+ページ内のどこかの要素でイベントが発生した場合には**イベントが要素間を伝播して行きます。**これを**イベントの伝播**と呼びます。　　
+イベントの伝播は、**キャプチャリングフェーズ、ターゲットフェーズ、バブリングフェーズ**の3つに分けることができる。   
+HTML内の要素でイベントが発生した場合には、これら3つのフェーズが順番に実行される。
+
+### 15.3.1 キャプチャリングフェーズ(Capturing Phase)
+イベントの伝番で最初に発生するのフェーズ。**キャプチャリングフェーズ**では、発生したイベントと同じタイプのイベント(例えば、クリックイベント)が上位から下位へ伝播していく。    
+具体的にはHTML内の何れかの要素でイベントが発生した場合には、最上位のWindowオブジェクトからイベントの伝播が始まり、Documentオブジェクト、<html>要素の順でイベントが発生した要素まで同じイベントが順番に伝わっていく。
+
+![キャプチャーリング](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/capturing.png)
+
+なお、イベントハンドラやイベントリスナで登録したアクションは、キャプチャリングフェーズでは  一般的には実行されない。    
+**イベントリスナのオプションで{capture: true}を設定したアクションのみ、このフェーズが実行される。**
