@@ -414,10 +414,129 @@ JavaScriptからデータ属性へアクセスするときは**dataset**とい�
 ```
 
 ### 14.2.5 要素の位置と大きさを取得と変更
-TBD
+HTML/DOMでは、要素の大きさや位置を状況に合わせて、3種類の方法で取得できる。
 
+・ 位置情報を保持するプロパティ
 |プロパティ|説明|
 |:---|:---|
-|clientLeft<br />clientTop||
-|offsetLeft<br />offsetTop||
-|scrollLeft<br />scrollTop||
+|clientLeft<br />clientTop|自要素の左ボーダーの幅(clientLeft)、上ボーダーの幅(clientTop)のpx数を数値で返す。**読み取り専用**|
+|offsetLeft<br />offsetTop|offsetParent要素から自要素のボーダー(border)の外側(左:clientTop、上：offsetTop)までのpx数を整数値で返す。**読み取り専用**|
+|scrollLeft<br />scrollTop|スクロール可能なコンテンツ領域の端からパディング(padding)の端(左:scrollLeft、上:scrollTop)までのpx数を整数で返す。値を変更したい場合は、変更したpx分のスクロールが行われる。|
+
+・ 大きさを保持するプロパティ
+|プロパティ|説明|
+|:---|:---|
+|clientWidth<br />clientHeight|要素のパディング(padding)までを含む矩形の横幅(clientWidth)、高さ(clientHeight)のpx数を整数値で取得する。スクロールバーは含まない。**読み取り専用**|
+|offsetWidth<br />offsetHeight|要素のボーダー(border)までを含む矩形の横幅(offssetWidth)、高さ(offsetHeight)のpx数を整数値で取得する。スクロールバーがあるときはスクロールバーを含む。**読み取り専用**|
+|scrollWidth<br />scrollHeight|画面表示されていないスクロール可能なコンテンツ領域を含む矩形の横幅(scrollWidth)、高さ(scrollHeight)のpx数を整数値で取得する。**読み取り専用**|
+
+### 14.2.6 位置や大きさを確認するためのメソッド
+より詳細な要素の位置や大きさを確認するには、getBoundingClientRectメソッドを使う。   
+
+```JavaScript
+[構文] getBoundingClientRectの使い方
+const domRect = element.getBoundingClientRect();
+
+element: Elementオブジェクトを設定する。
+domRect: 要素の位置と大きさを表すプロパティを格納したオブジェクト(DOMRect)を返す。
+
+> プロパティを格納したオブジェクト(DOMRect)
+    {
+        left: ビューポートの左端から枠線(border)の左端までの距離,
+        top: ビューポートの上端から枠線の上端までの距離,
+        right: ビューポートの左端から枠線の右端までの距離,
+        bottom: ビューポートの上端から枠線の下端までの距離,
+        x: leftと同じ,
+        y: topと同じ,
+        width: 枠線とパディング(padding)を含めた横幅(offsetWidthと基本同じ),
+        height: 枠線とパディング(padding)を含めた縦幅(offsetHieghtと基本同じ)
+    }
+```
+
+## 14.3 スタイルの変更
+画面上の**スタイル**(見栄え)の変更は、**CSS**(Cascading Style Sheets)と呼ぶ記法でHTMLタグにデザインを適用する。
+
+### 14.3.1 CSSの基礎
+CSSをHTML要素に適用するには、次の何れかの方法でスタイルを定義する。
+
+- style属性で指定する。(HTMLのstyle属性にCSS形式で値を追加する。)
+    ```JavaScript
+    [構文]style属性の記法
+    <div style="プロパティ: 値; プロパティ: 値"></div>
+    ```
+- styleタグで指定する。(styleタグの中にCSSの記法で要素を指定する。)
+    ```JavaScript
+    [構文]CSSの記法(セレクタの定義)
+    セレクタ {
+        プロパティ: 値;
+        プロパティ: 値;
+        ...
+    }
+
+    別のセレクタ {
+        ...
+    }
+    ```
+
+### 14.3.2 style属性の変更
+```JavaScript
+[構文]style属性の変更
+Elementオブジェクト.style.CSSプロパティ名 = 設定したい値;
+
+Elementオブジェクト: スタイル(見栄え)を変更したい要素。
+CSSプロパティ: CSSのプロパティ名(※)を設定する
+
+(※) ハイフン(-)をはさむプロパティ名は、キャメルケースを使う。
+(例) background-color → backgroundColor
+```
+```JavaScript
+・styleプロパティから文字色と背景色を変更
+<div>2秒後に文字と背景の色が変わります。</div>
+<script>
+    setTimeout(() => {
+        const div = document.querySelector("div");
+        div.style.color = "red";
+        div.style.backgroundColor = "blue";
+    }, 2000);
+<script>
+```
+
+### 14.3.3 classListを使ったスタイル変更
+JavaScriptからclass属性の値を操作する場合は、Elementオブジェクトの**classListプロパティ**に格納されている、次のメソッドを使用する。
+
+```JavaScript
+[構文] class属性の値を変更するメソッド
+
+// class属性にクラス(className)を追加する。
+Elementオブジェクト.classList.add("className");
+<div class=""> ➡ 変更後 ➡ <div class="className">
+
+// class属性からクラス(className)を削除する。
+Elementオブジェクト.classList.remove("className");
+<div class="className"> ➡ 変更後 ➡ <div class="">
+
+// class属性のクラス(className)を付けはずしする。
+Elementオブジェクト.classList.toggle("className"); 
+<div class=""> ⇦ 呼び出しごとにクラスの付けはずし ➡ <div class="className">
+
+// クラス(className)がclass属性内に存在するか確認する。
+Elementオブジェクト.classList.contains("className"); // 存在する場合trueが返える。
+
+```
+```JavaScript
+・classListを使ったスタイルの変更
+<div>2秒後に文字と背景の色が変わります。</div>
+<style>
+    .preparedClass {
+        color: red;
+        background-color: blue;
+    }
+</style>
+
+<script>
+    setTimeout(() => {
+        const div = document.querySelector("div");
+        div.classList.add("preparedClass");
+    }, 2000);
+</script>
+```
