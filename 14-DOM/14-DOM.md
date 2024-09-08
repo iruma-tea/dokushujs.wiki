@@ -412,3 +412,12 @@ JavaScriptからデータ属性へアクセスするときは**dataset**とい�
     sum.textContent = val1 + val2;
 </script>
 ```
+
+### 14.2.5 要素の位置と大きさを取得と変更
+TBD
+
+|プロパティ|説明|
+|:---|:---|
+|clientLeft<br />clientTop||
+|offsetLeft<br />offsetTop||
+|scrollLeft<br />scrollTop||
