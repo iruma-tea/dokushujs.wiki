@@ -233,4 +233,108 @@ HTMLタグで囲まれた文字列や子要素を取得・変更するときに�
 |innerHTML|要素内のHTMLを文字列として取得・変更する。HTMLの取得の場合には、HTMLタグを含む文字列が取得される。また、HTMLの変更の場合は、HTMLタグがきちんと解釈されて画面上に表示される。|
 |textContent|要素内のテキストを取得・変更する。テキスト取得の場合は、HTMLタグが無視される。また、テキスト変更の場合は、HTMLタグはただの文字列として扱われる。|
 |innerText<br/><b>※非推奨</b>|要素内のテキストがレンダリングされた状態で取得・変更される。<b>変わりにtextContentを使用する</b>|
-|outerText<br/><b>※非推奨</b>|innerTextと同じ。<b>変わりにtextContentを使用する</b>|
+
+```JavaScript
+・ innerHTMLの使用例
+<div id="test">
+    <span>Hello World</span>
+</div>
+
+<script>
+    const testEl = document.querySelector("#test");
+
+    console.log(`innerHTML:${testEl.innerHTML}`);
+    > innerHTML:<span>Hello World</span>
+
+    setTimeout(() => {
+        testEl.innerHTML = "<h1>Good World</h1>";
+    },2000);
+</script>
+```
+```JavaScript
+・ textContentの使用例
+<div id="test">
+    <span>Hello World</span>
+</div>
+
+<script>
+    const testEl = document.querySelector("#test");
+
+    console.log(`textContent:${testEl.textContent}`);
+    > textContent: Hello World
+
+    setTimeout(() => {
+        testEl.textContent = "<h1>Good World</h1>"
+    }, 2000);
+</script>
+```
+
+### 14.2.2 要素の作成
+要素の作成方法
+- document.createElementメソッドを使う
+- ダミーの要素のinnerHTMLに作成したいHTMLを挿入する
+- templateタグを使う
+
+#### ◇ document.createElementメソッドを使う
+**document.createElement**メソッドを使うと、DOMツリー上にないElementオブジェクトを新しく作成できる。    
+
+```JavaScript
+・ createElementを使った要素の作成
+
+<body>
+    <!--新しい要素をここに追加したい-->
+    <script>
+        const newDiv = document.createElement("div");
+        newDiv.textContent = "Hello World";
+        document.body.prepend(newDiv);
+    </script>
+</body>
+```
+
+#### ◇ ダミー要素のinnerHTMLに作成したいHTMLを挿入する
+```JavaScript
+<body>
+    <!--新しい要素をここに追加したい-->
+    <script>
+        // <body>に挿入したいHTMLの構造を文字列で定義
+        const htmlStr = `
+            <article id="article">
+                <h1 id="article-title">記事のタイトル</h1>
+                <div class="article-area">
+                    <span>タグ:</span><span>スポーツ</span><span>バスケ</span>
+                </div>
+                <div class="article-body">記事の本文<div>
+                <div id="recommend">
+                    <h2>おすすめの記事</h2>
+                    <a href="#">他の記事</a>
+                </div>
+            </srticle>
+        `;
+
+        function htmlStrToElement(htmlStr) {
+            const dummyDiv = document.createElement("div");
+            dummyDiv.innerHTML = htmlStr;
+
+            return dummyDiv.firstElementChild; // ダミーの<div>要素の子要素を返す。
+        }
+
+        const targetNewElement = htmlStrToElement(htmlStr);
+        document.body.prepend(targetNewElement);
+    </script>
+</body>
+```
+
+#### ◇ templateタグを使う
+```JavaScript
+<body>
+    <!--新しい要素をここに追加したい-->
+    <template id="tmp1">
+        <span>テンプレートHTMLを定義</span>
+    </tempalte>
+    <script>
+        const tmp1 = document.querySelector("#tmp1");
+        const targetNewElement = tmp1.content;
+        document.body.prepend(targetNewElement);
+    </script>
+</body>
+```
