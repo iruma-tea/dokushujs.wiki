@@ -274,6 +274,50 @@ HTML内の要素でイベントが発生した場合には、これら3つのフ
 ![ターゲットフェーズ](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/target.png)
 
 ### 15.3.3 バブリングフェーズ(Bubbling Phase)
-TBD
-
+ターゲットフェーズが完了すると、今度はイベントが上位の親要素、祖先要素に対してイベントの伝播が起こります。    
+これを**バブリングフェーズ**と呼ぶ
 ![バブリングフェーズ](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/bubbling.png)
+バブリングフェーズでは、親要素、祖先要素、doucment、windowで同じイベントタイプに登録されているアクションが実行される。    
+また、イベントリスナに{capture:true}が設定されているアクションは、キャプチャリングフェーズで、すでに実行済みのため実行されない。    
+イベントリスナに{capture:true}をつけていない場合には、バブリングによってイベント伝播によるアクションの実行を行う。    
+
+```JavaScript
+・ バブリングの確認
+<!DOCTYPE html>
+<html>
+    <body>
+        <div id="div1"></div>
+        <div id="div2">
+            <button>ボタン</button>
+        </div>
+        <script>
+            // Element オブジェクトの取得
+            const div1 = document.querySelector("#div1");
+            const div2 = document.querySelector("#div2");
+            const button = document.querySelector("button");
+
+            // windowにclickイベントを登録(caputer:trueとして登録)
+            window.addEventListener("click", () => {
+                console.log("windowのclickイベント");
+            }, {capture: true});
+
+            // div2にclickイベントを登録
+            div2.addEventListener("click", () => {
+                console.log("div2のclickイベント");
+            });
+
+            // buttonにclickイベント
+            button.addEventListener("click", () => {
+                console.log("buttonのclickイベント");
+            });
+        </script>
+    </body>
+</html>
+
+ボタンクリック後のログ
+> windowのclickイベント
+> buttonのclickイベント
+> div2のclickイベント
+```
+一部のイベントタイプ(例えば、mouseleaveやfocus)では、バブリングは発生しない。    
+また、バブリングが発生するかどうかはEventオブジェクトのbubblesプロパティがtrueかどうかで判定できる。   
