@@ -475,13 +475,139 @@ HTMLタグによっては、ブラウザの特定の処理が実装されてい�
 ```
 
 ### 15.4.4 tagetとcurrentTargetの違い
+EventオブジェクトのtargetとcurrentTargetには異なる要素が格納される場合があるため、注意が必要。   
+これはバブリングの作用によって起こる。   
 
+```JavaScript
+<body>
+    <section id="container">
+        <button>ボタン</button>
+    </section>
+    <script>
+        // #container(sectionタグにアクションを登録する)
+        const containerEl = document.querySelector("#container");
+
+        containerEl.addEventListener("click", function(event) {
+            console.log(`currentTarget: [ ${event.currentTarget.nodeName} ]`);
+            console.log(`target: [ ${event.target.nodeName} ]`);
+        });
+    </script>
+</body>
+
+ボタンクリック後
+
+> currentTarget:[SECTION]
+> target:[BUTTON]
+```
+
+buttonをクリックするとbuttonタグでclickイベントが発生する。このとき、target、currentTargetでは異なる要素が取得される。    
+**currentTargetの場合は常に実行中のアクションが登録された要素が取得される。targetの場合イベントが発生した要素が取得される。**
+![targetとcurrentTargetの違い](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/target_currentTarget.png)
+バブリングによってイベントが発生した要素と実行中のアクションが登録された要素が異なる場合には、それぞれ取得される要素が異なるため、注意が必要。
 
 ## 15.5 イベントの補足事項
-
+パッシブリスナやイベントをスクリプトから実行する方法を紹介する。
 
 ### 15.5.1 パッシブリスナ
+**パッシブリスナ(Passive Listener)**とはChrome51より導入されたスクロールのパフォーマンスを改善する仕組みです。    
+addEventListenerのオプションに{passive:true}を渡すことで、パッシブリスナが有効になる。    
+これにより、アクション内でのEvent.preventDefault()の実行を無効化します。    
+なお、Chromeの場合はデフォルトが{passive:true}です。    
 
+```JavaScript
+・ スクロール処理を禁止する
+<body>
+    <div></div>
+    <style>
+        body {
+            margin: 0px;
+        }
+        div {
+            background: liner-gradient(#e66456, #9198e5);
+            height: 200vh;
+        }
+    </style>
+
+    <script>
+        function preventScroll(event) {
+            event.preventDefault();
+        }
+
+        document.addEventListener("touchmove", preventScroll, {passive: false});
+        document.addEventListener("wheel", preventScroll, {passive: false});
+    </script>
+</body>
+```
 ### 15.5.2 イベントをスクリプトから実行
+ユーザーの画面入力によって発生するclickイベントやinputイベントなどをJavaScriptのコードから発火する方法を記載する。    
+コードからイベントを発火するには、**dispatchEvent**メソッド使用する
+
+```JavaScript
+[構文] dispatchEventの記法
+let cancelled = EventTarget.dispatchEvent(event);
+
+EventTarget: イベントを発生させたい要素を設定する。Elementやwindow,documentなど。
+event: 発火したいイベントタイプのEventオブジェクトを渡す。Eventオブジェクトは、new Event("イベントタイプ"[, {bubbles: true}])の
+形式でインスタンス化する。(第二引数{bubbles: true}を省略した場合、バブリングは発生しない。)
+cancelled : イベントで発火により実行されたアクションの中でEvent.preventDefaultが1回でも実行された場合にfalseが返る。それ以外はtrueを返す。
+```
+
+```JavaScript
+clickイベントをコードから発火
+
+<span>0</span>
+<button disabled>+</button>
+
+<script>
+    const button = document.querySelector("button");
+    const span = document.querySelector("span");
+
+    let count = 0;
+
+    button.addEvenListener("click", fuction(event) {
+        count++;
+        span.textContent = count;
+    });
+
+    // Eventオブジェクトのインスタンス化
+    const myEvent = new Event("click");
+
+    // 1秒間隔でclickイベントを発火
+    setInterval(() => {
+        button.dispatchEvent(myEvent); // イベントを発火
+    }, 1000);
+
+</script>
+```
 
 ### 15.5.3 様々なイベント
+
+- キーボード操作に関するイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- マウス操作に関するイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- カット、コピー、ペーストなどに関わるイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- フォーカスに関するイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- スクロールや画面タッチに関わるイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- アニメーションに関わるイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+- 画面(window)に関わるイベント
+    |イベントタイプ|発火タイミング|
+    |:---|:---|
+    |TBD|TBD|
+  
