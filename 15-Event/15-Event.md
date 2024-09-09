@@ -223,3 +223,52 @@ HTML内の要素でイベントが発生した場合には、これら3つのフ
 
 なお、イベントハンドラやイベントリスナで登録したアクションは、キャプチャリングフェーズでは  一般的には実行されない。    
 **イベントリスナのオプションで{capture: true}を設定したアクションのみ、このフェーズが実行される。**
+
+```JavaScript
+// キャプチャリングの確認
+<!DOCTYPE html>
+<html>
+    <body>
+        <div id="div1"></div>
+        <div id="div2">
+            <button>ボタン</button>
+        </div>
+        <script>
+            const div1 = document.querySelector("#div1");
+            const div2 = document.querySelector("#div2");
+            const button = document.querySelector("#button");
+
+            // windowオブジェクトにclickイベントを登録
+            window.addEventListener("click", () => {
+                console.log("windowのclickイベント");
+            },{capture: true});
+
+            // div1にクリックイベントを登録
+            div1.addEventListener("click", () => {
+                console.log("div1のclickイベント");
+            }, {capture: true});
+
+            // div2にクリックイベントを登録
+            div2.addEventListener("click", () => {
+                console.log("div2のclickイベント");
+            }, {capture: true});
+
+            // buttonにclickイベントを登録
+            button.addEventListener("click", () => {
+                console.log("buttonのclickイベント");
+            }, {capture: true});
+        </script>
+    </body>
+</html>
+
+・ボタンクリック後のログ
+> windowのclickイベント
+> div2のclickイベント
+> buttonのclickイベント
+```
+
+### 15.3.2 ターゲットフェーズ(Target Phase)
+キャプチャリングフェーズによって、イベントの伝播がイベントが発生した要素までたどり着くと、    
+**ターゲットフェーズ**になる。このフェーズではイベントが発生した要素に登録しているアクションを実行する。
+
+![ターゲットフェーズ](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/target.png)
