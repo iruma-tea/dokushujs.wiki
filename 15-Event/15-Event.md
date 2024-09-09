@@ -367,3 +367,121 @@ Eventオブジェクトに設定されるプロパティはイベントタイプ
 |1 (Event.CAPTURING_PHASE|キャプチャリングフェーズ|
 |2 (Event.AT_TARGET)|ターゲットフェーズ|
 |3 (Event.BUBBLING_PHASE|バブリングフェーズ|
+
+### 15.4.1 他の要素への伝播を停止(stopPropagation)
+**stopPropagation**メソッドを呼び出すことで、**他の要素への伝播を止めます。**    
+キャプチャリングフェーズで呼び出された場合、下位の要素に設定されているアクションが実行されることはない。   
+![stopPropagetion](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/stopPropagation_capturing.png)
+
+ターゲットフェーズ、バブリングフェーズで呼び出された場合には、上位の要素にイベント伝播しない。
+![stopPropagetion](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/stopPropagation_bubbling.png)
+
+```Javascript
+・ キャプチャリングフェーズでイベント伝播を停止した場合
+
+<section>
+    section <br />
+    <div>
+        div <br />
+        <button>button</button>
+    <div>
+    <p>p<br />この要素は伝播の対象外です。</p>
+<section>
+<style>
+    section, div, p, button {
+        padding: 10px;
+        border: 10px solid skyblue;
+    }
+</style>
+<script>
+    const button = document.querySelector("button");
+    const div = document.querySelector("div");
+    conse section = document.querySelector("section");
+
+    // buttonに対するアクションを登録
+    button.addEventListener("click", (event) => {
+        console.log("buttonのclickイベントが実行されました。");
+    });
+
+    // divに対するアクションを登録
+    div.addEventListener("click", (event) => {
+        console.log("divのclickイベントが実行されました。");
+    });
+
+    // sectionに対するアクションを登録
+    section.addEventListener("click", (event) => {
+        event.stopPropagation();
+        console.log("sectionのclickイベントが実行されました。");
+    },{capture: true}); // キャプチャリングフェーズでアクションを実行
+</script>
+
+ボタンをクリック後のログ
+> sectionのclickイベントが実行されました。 
+div buttonのアクションは実行されない！
+```
+
+### 15.4.2 アクションを即時で停止(stopImmediatePropagation)
+同じ要素に複数のアクションが登録されていた場合、後続のアクションへの伝播も止めたいときには、**stopImmediatePropagation**を使う。    
+stopImmediatePropagationでは**実行中のアクションが完了するとイベント伝播は即時で終了する。**    
+
+```JavaScript
+Event.stopImmediatePropagationの使用例
+
+<div>この要素の色が変わります。</div>
+<button id="all-color">文字色と背景色の変更</button>
+<script>
+    const targetEl = document.querySelector("div");
+    const allColorBtn = document.querySelector(""all-color);
+
+    // 文字色を変更するアクション
+    function colorChange(event) {
+        event.stopImmediatePropagation(); // 後続のアクションへのイベント伝播を停止
+        targetEl.style.color = "#ff0000";
+    }
+
+    // 背景色を変更するアクション
+    function bgColorChange(event) {
+        targetEl.style.backgroundColor = "blue";
+    }
+
+    // 関数を2つ登録
+    // アクションは登録された順番(colorChage → bgColorChange)で実行される。
+    allColorBtn.addEventListener("click", colorChange);
+    allColorBtn.addEventListener("click", bgColorChange);
+</script>
+```
+
+### 15.4.3. ブラウザのデフォルト処理を止める場合(preventDefault)
+HTMLタグによっては、ブラウザの特定の処理が実装されている場合がある。　　　
+例えば、アンカータグ(a)はリンクを作成するときに使いますが、このタグがクリックされた場合には、   
+ブラウザのデフォルト処理によって、リンク先URLに画面遷移する。    
+これらのブラウザのデフォルト処理を止めるには、**preventDefaultをアクション内で実行する。**
+
+```JavaScript
+・ すべてのリンクの機能を無効化する
+<a href="https://www.google.com">Googleへは行かせません。</a>
+<a href="https://www.yaoo.co.jp">Yahooへは行かせません。</a>
+
+<script>
+    // すべてのアンカータグ(a)を取得する
+    const links = document.querySelector("a");
+
+    // すべてのアンカータグに対してリンク無効化のアクションを追加
+    links.forEach(link => link.addEventListener("click", evnet => {
+        event.preventDefault();
+        alert(event.currentTarget.textContent); // アラートの表示
+    }))
+</script>
+```
+
+### 15.4.4 tagetとcurrentTargetの違い
+
+
+## 15.5 イベントの補足事項
+
+
+### 15.5.1 パッシブリスナ
+
+### 15.5.2 イベントをスクリプトから実行
+
+### 15.5.3 様々なイベント
