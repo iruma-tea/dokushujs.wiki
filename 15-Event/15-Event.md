@@ -272,3 +272,8 @@ HTML内の要素でイベントが発生した場合には、これら3つのフ
 **ターゲットフェーズ**になる。このフェーズではイベントが発生した要素に登録しているアクションを実行する。
 
 ![ターゲットフェーズ](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/target.png)
+
+### 15.3.3 バブリングフェーズ(Bubbling Phase)
+TBD
+
+![バブリングフェーズ](https://github.com/iruma-tea/dokushujs/wiki/assets/15-Event/bubbling.png)
